@@ -1,3 +1,7 @@
+## Etap VIII — PROMPT 45 (pierwsza iteracja)
+- Wspólny MissionManager: dziesięć zachowanych rozdziałów, cele piesze i samochodowe, checkpointy, ucieczki, zapis i ponowienie misji.
+- Testy logiki misji; pełne przejście kampanii i wizualna weryfikacja nadal wymagane.
+
 ## Usprawnienia intro i płynności
 - Animowany tekst wstępny podczas planszy studia; pościgi i zapis gry zachowane.
 - Niższa rozdzielczość początkowa, adaptacyjna rozdzielczość intro, szybsze reagowanie trybu Auto na wolne klatki i ograniczenie powtórnego cullingu podczas intro.

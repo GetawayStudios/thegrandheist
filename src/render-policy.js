@@ -18,5 +18,20 @@
  function filmPose(progress,turn,offset=0,lateral=0,oncoming=false){const p=filmRoute((oncoming?-progress:progress)+offset,turn);return {x:p.x+lateral*Math.cos(p.a),z:p.z-lateral*Math.sin(p.a),a:wrap(p.a+(oncoming?Math.PI:0))};}
  // Bound device-pixel cost in Auto; preserve explicit High quality and compatibility mode.
  function renderRatio(dpr,scale,safe,mode){const cap=safe?1:mode==='High'?2:1.25;return clamp(Math.min(Math.max(1,dpr||1),cap)*scale,.7,cap);}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+
+ const chapterSteps=[['drive','meet','escape','drive'],['drive','escape','meet'],['meet','wait','drive'],['drive','meet','escape','drive'],['drive','meet','wait'],['drive','meet','drive','wait'],['drive','meet','escape','drive'],['drive','escape','meet'],['meet','drive','wait','meet'],['drive','meet','escape','meet']];
+ class MissionManager{
+  constructor(){this.step=0;this.work=0;this.elapsed=0;this.failures=0;}
+  goal(chapter){return chapterSteps[chapter]?.[this.step]||null;}
+  restore(chapter,step){this.step=clamp(Number.isInteger(step)?step:0,0,Math.max(0,(chapterSteps[chapter]?.length||1)-1));this.work=this.elapsed=0;}
+  reset(){this.step=this.work=this.elapsed=0;}
+  fail(){this.failures++;this.reset();}
+  tick(chapter,dt,o){const goal=this.goal(chapter);if(!goal||dt<=0)return 'none';this.elapsed+=dt;
+   if(goal==='escape'&&this.elapsed>240)return 'failed';
+   const good=goal==='drive'?o.near&&o.driving:goal==='meet'||goal==='wait'?o.near&&o.walking:goal==='escape'?o.pursuitStarted&&o.wanted===0:false;
+   if(goal==='wait'){this.work=good?this.work+dt:0;if(this.work<4)return 'none';}else if(!good)return 'none';
+   this.step++;this.work=this.elapsed=0;if(!this.goal(chapter)){this.reset();return 'complete';}return 'checkpoint';
+  }
+ }
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);
