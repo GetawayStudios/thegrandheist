@@ -1,3 +1,6 @@
+## Krótsza plansza studia
+- GETAWAY STUDIO przez 1 sekundę po załadowaniu gry, bez podtytułu; pozostałe ujęcia zachowują czas trwania. Cała sekwencja skrócona z 27 do 25 sekund, muzyka dopasowana do cięć.
+
 ## Wczytywanie wnętrz — poprawka
 - Wejście oczekujące na zasoby ma priorytet również na urządzeniach z wolnym renderowaniem. Test hotelu oczekuje na rzeczywistą gotowość tekstur do 120 s i nadal kończy się błędem przy braku zasobów. Poprzedni CI zatrzymał się na teksturach atlas:label:2 i atlas:label:3.
 

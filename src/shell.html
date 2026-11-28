@@ -6,7 +6,7 @@
 /* No HUD, developer controls, tutorial hints or extra prompts during the cinematic. */
 body.cinematic > :not(#cinema):not(#boot42):not(#error):not(canvas):not(script):not(style),
 body.cinematic > :not(#cinema):not(#boot42):not(#error):not(canvas):not(script):not(style) * {visibility:hidden!important;pointer-events:none!important}
-#cinemaStudio{cursor:default}
+#cinemaStudio{cursor:default}#cinemaStudio:not(.studioWaiting) b{animation:none;opacity:1}#cinemaStudio:not(.studioWaiting):before{animation-duration:1s}
 #cinemaStudio #cinemaPrologue{max-width:min(86vw,620px);margin:22px auto 0;color:#e5e2ed;font-size:clamp(14px,2.1vw,22px);letter-spacing:1px;line-height:1.5;animation:prologueReveal 1.25s .6s both}
 @keyframes prologueReveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#cinemaStudio #cinemaPrologue{animation:none}}
