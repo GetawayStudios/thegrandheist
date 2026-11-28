@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "release": "30.13",
+  "assets": {
+    "texture:metadata": {
+      "version": 1,
+      "sha256": "fffe3af74253c53511c7e3592dd577e238a235872cbc30b01c1d00bd5b1e9d23",
+      "crc32": "1a25ae02",
+      "bytes": 5202
+    },
+    "texture:facade:0": {
+      "version": 2,
+      "sha256": "1ff1b603785417a06a3e90530707f8a9bd760c3e490eb81210aa7570b008f39c",
+      "crc32": "7bfcd70c",
+      "bytes": 71050
+    },
+    "texture:normal:0": {
+      "version": 1,
+      "sha256": "ba33ea433faaa376f111b512a4bdee4c8bdca2ca97eff224e458adbcce219f27",
+      "crc32": "b0a1c8c3",
+      "bytes": 4674
+    },
+    "texture:facade:1": {
+      "version": 2,
+      "sha256": "023b6c63436125685a60f20c3dbbad98deda7321695cb4549bd2a65d120196dc",
+      "crc32": "e6d97275",
+      "bytes": 49398
+    },
+    "texture:normal:1": {
+      "version": 1,
+      "sha256": "5e3eec54449c5dec86f7375010f3c9cab0ca75cd65907383d7a1da348213418b",
+      "crc32": "9756bd18",
+      "bytes": 8882
+    },
+    "texture:facade:2": {
+      "version": 2,
+      "sha256": "aafb158068e7b8ef20eb30cf782eb76caa7ca69182e4fdafa8bc1846c8d354c1",
+      "crc32": "4685ecbf",
+      "bytes": 57950
+    },
+    "texture:normal:2": {
+      "version": 1,
+      "sha256": "fe42f3232261d111eb9ebabc357dce6a9bdb29e5ae4853e9e154524863fadc84",
+      "crc32": "6e83612c",
+      "bytes": 6550
+    },
+    "texture:facade:3": {
+      "version": 2,
+      "sha256": "17c6275c65b55b0922cc403764ff4c9642334305c6d6ba69247b284981610c3e",
+      "crc32": "dab1f8e0",
+      "bytes": 45394
+    },
+    "texture:normal:3": {
+      "version": 1,
+      "sha256": "b552f1732e314781fa72739abf8b73a9c8a6731ba6d485d9802a821168a3f39d",
+      "crc32": "60eba378",
+      "bytes": 6742
+    },
+    "texture:facade:4": {
+      "version": 2,
+      "sha256": "679e818120c0838d7b626f39f4cab791ac4f965c80e0bfdd97bac4dc6a38d5b9",
+      "crc32": "63e1f642",
+      "bytes": 49782
+    },
+    "texture:normal:4": {
+      "version": 1,
+      "sha256": "2255d5df2ba775bb8300463ca05180478d8596a1eee65b6e4f42f81e245aa338",
+      "crc32": "b89542c4",
+      "bytes": 7506
+    },
+    "texture:facade:5": {
+      "version": 2,
+      "sha256": "bb4680274709b4b51c9d5a98060b027dadf38df03389e1f69702786626623eaf",
+      "crc32": "c75eef5d",
+      "bytes": 48294
+    },
+    "texture:normal:5": {
+      "version": 1,
+      "sha256": "a31cafed1d68e5fce78d048db3bd17cc44d4c77b31e7657104e561f58d071570",
+      "crc32": "e9460db4",
+      "bytes": 6602
+    },
+    "texture:storefront": {
+      "version": 1,
+      "sha256": "d4e936c7febdfa9ac54e0ef8fb247cafc39ad6c7c33a2804a3280716cb8fffb0",
+      "crc32": "c0152d95",
+      "bytes": 35859
+    },
+    "texture:paving": {
+      "version": 1,
+      "sha256": "a928d4cb22066fb991674a9279c018fce61875376d7211c326a940c837f6e471",
+      "crc32": "4e1c4063",
+      "bytes": 3742
+    },
+    "texture:lampPool": {
+      "version": 1,
+      "sha256": "a373dada3e028851e898d9315f311771962ac310e769695e853d0a7e198e6947",
+      "crc32": "0b37c52a",
+      "bytes": 32046
+    },
+    "texture:smoke": {
+      "version": 1,
+      "sha256": "ed1d73e0d80fb99bf81414f139450b4a4d1ba987d850d09f7ea3cbbb5593beab",
+      "crc32": "4bfa5a6d",
+      "bytes": 8561
+    },
+    "texture:customs": {
+      "version": 1,
+      "sha256": "bef0b5aab5e6d3c455208f7f07d25d84ea0d191d936548a4e469a21a4efb03e6",
+      "crc32": "cdda8077",
+      "bytes": 20656
+    },
+    "texture:sand": {
+      "version": 3,
+      "sha256": "03a4f81d9dac9a92e6abdcfb218f4284ca514c1ea48cca6e22a695becee10b55",
+      "crc32": "cda56d08",
+      "bytes": 1786480
+    },
+    "texture:puddle": {
+      "version": 1,
+      "sha256": "62c09973344ef2ae5db4951aebab7d8ef598273615ccc75d4b2ed38da585f66c",
+      "crc32": "f01edb77",
+      "bytes": 3117
+    },
+    "texture:neon:0": {
+      "version": 1,
+      "sha256": "8fc6edbd2a2f010c74393ad1b2cfabd2a06d7cf949056e03d3650df20b145368",
+      "crc32": "e815ec6c",
+      "bytes": 1048
+    },
+    "texture:neon:1": {
+      "version": 1,
+      "sha256": "e57559259bdd7ede96e44f8a00aade3659b8c86b7e11e078a75d61045a1b909d",
+      "crc32": "0d7ad2cd",
+      "bytes": 445
+    },
+    "texture:surface:wood": {
+      "version": 3,
+      "sha256": "95c0288758dd1e060c93236d454d4d47409d1e7fe615f659f2be4ad06d802b47",
+      "crc32": "336c2655",
+      "bytes": 1424452
+    },
+    "texture:surface:road": {
+      "version": 3,
+      "sha256": "7d98eb23738c46e0ddf8ab9422f0f8d0cf29657183925ae3136b72fdec592eec",
+      "crc32": "72960476",
+      "bytes": 7935740
+    },
+    "texture:surface:stone": {
+      "version": 3,
+      "sha256": "dee0ed1c8910ca58fd0e86a0088e7d3d5c97f3d990e257e378a958899a04f63e",
+      "crc32": "c2eb9e09",
+      "bytes": 1135784
+    },
+    "texture:surface:grass": {
+      "version": 3,
+      "sha256": "78f55289e6c78479ed2d071f93d247680616eae0fcf7381d6b3172ce8c837cf9",
+      "crc32": "a7363179",
+      "bytes": 1147416
+    },
+    "texture:shadow": {
+      "version": 1,
+      "sha256": "8365140909ca97985a740e16197979215c0e59559defddb14ba6c22794ba6871",
+      "crc32": "0202f48d",
+      "bytes": 3613
+    },
+    "texture:light:soft": {
+      "version": 1,
+      "sha256": "056787693f45874695780fa60ef65b4e16d5a2c69ead3976fb4883cb893f991a",
+      "crc32": "f81b22b5",
+      "bytes": 3469
+    },
+    "texture:light:contact": {
+      "version": 1,
+      "sha256": "96cca9911fa8080efc0390c9431372032bc8014efe0337f867bed46b72dac739",
+      "crc32": "343c1ccf",
+      "bytes": 497
+    },
+    "texture:light:glazing": {
+      "version": 1,
+      "sha256": "5e12f3bbb3cf0f0dfe24d935273400c16bcd2ea69126b548e8bc254965000a3f",
+      "crc32": "92685ecb",
+      "bytes": 1713
+    },
+    "texture:atlas:sign:0": {
+      "version": 1,
+      "sha256": "aadb3914c05e136b770653faa070695355ed9667c79e69db2306c2f08cb802dc",
+      "crc32": "6838daf0",
+      "bytes": 216753
+    },
+    "texture:atlas:label:0": {
+      "version": 1,
+      "sha256": "5c4b1dd6e754f807f5486930eecde10919383ed4350a596cf15fe770ee3676be",
+      "crc32": "1766df94",
+      "bytes": 251454
+    },
+    "texture:atlas:label:1": {
+      "version": 1,
+      "sha256": "deb1ab1aa57b7e1d4c4ac02a0fca4737f12a57e7c91ea55724326206f3d2d68f",
+      "crc32": "ad6c6cbb",
+      "bytes": 226386
+    },
+    "texture:atlas:label:2": {
+      "version": 1,
+      "sha256": "b4bbecdd5bbc0e6f3bb8e92521db2a8ae2e5bfa7792fdeeb248c03e7f785d0b2",
+      "crc32": "9fdee76c",
+      "bytes": 267442
+    },
+    "texture:atlas:label:3": {
+      "version": 1,
+      "sha256": "47f969aed1cb8a35b3a8d3a4ce55815d2d07a6bef40e7c8976863c0ef708c258",
+      "crc32": "ff9db245",
+      "bytes": 175231
+    },
+    "collisionPack33": {
+      "version": 2,
+      "sha256": "499e7bde0a525c2c52ca28ccbc5629ccff698ddfe15c45f7cbd7f46bd0414e4b",
+      "crc32": "ea3f1633",
+      "bytes": 210875
+    },
+    "geometryPack31": {
+      "version": 1,
+      "sha256": "229e95135d9e1be286d1f451cc300f57ae395276f56f56bcb24049c89220cbdc",
+      "crc32": "cb047cc5",
+      "bytes": 555294
+    },
+    "bakedWorld30": {
+      "version": 2,
+      "sha256": "ada6162acb0d8aa23e68ca043917b5d1043647331a27d0280a924b158665cefa",
+      "crc32": "0d32fcb5",
+      "bytes": 1742374
+    },
+    "navPack34": {
+      "version": 2,
+      "sha256": "795a1f7cb208842754a6994413804fa3990026d50ae422b4fdc5d8fed1488e4d",
+      "crc32": "15d134f1",
+      "bytes": 2044100
+    },
+    "streamPack35": {
+      "version": 1,
+      "sha256": "6bd8019fc80c9c46aacfc50ce98a4214dfa57bf32e3f721c603d248c36feeb00",
+      "crc32": "b8563862",
+      "bytes": 64146
+    },
+    "release98": {
+      "version": 1,
+      "sha256": "c01ad74adc821ccabea8185e58bcb9ca7f64409897f5b05b77daf77ec8a97e96",
+      "crc32": "73406a16",
+      "bytes": 43886
+    },
+    "map:background": {
+      "version": 1,
+      "sha256": "b7eca7ea59f8583cab470b07cd1101fad879ad774fb3755ebf63491c8ca3c70a",
+      "crc32": "ee459122",
+      "bytes": 25996
+    },
+    "cityPolish39": {
+      "version": 1,
+      "sha256": "adcfbe969b99a9b7586973093c457d7c0fc0ceee5848cf483e4e86a6f39c87f0",
+      "crc32": "bd5f5303",
+      "bytes": 24578
+    },
+    "texture:city:wayfinding39": {
+      "version": 1,
+      "sha256": "8b2ac0cc9d62376e1bfa5e01292b96d4c7c4fe1cb23b9a654d78b699340950e1",
+      "crc32": "bf83230a",
+      "bytes": 262065
+    },
+    "texture:pbr:normal:asphalt": {
+      "version": 1,
+      "sha256": "7c9d23446ee635e73769e7c2d29ebdf3e985e7c0057accdd8faba444fc330020",
+      "crc32": "39750371",
+      "bytes": 75530
+    },
+    "texture:pbr:normal:concrete": {
+      "version": 1,
+      "sha256": "62adab241e829b56af8f4f370a3de9f2c6dab38bee5a4eb4783580a66d7518b3",
+      "crc32": "cbbaf1b2",
+      "bytes": 74562
+    },
+    "texture:pbr:normal:wood": {
+      "version": 1,
+      "sha256": "2c7ce98b3e68cf2f7830b7c31a5a1ded23e65388e6bc0eeeb20c268def7e8604",
+      "crc32": "bd57ef12",
+      "bytes": 73766
+    },
+    "texture:pbr:normal:sand": {
+      "version": 1,
+      "sha256": "cff91e8c369d1dcdc172f8b3ac54c4c25ff7e497f812276d7839f8a4be0b1fc7",
+      "crc32": "6929f28c",
+      "bytes": 71258
+    },
+    "texture:pbr:normal:fabric": {
+      "version": 1,
+      "sha256": "98d9ea471ff7d44cdf7b447a378258fd8316546a793ff65e9adb1eeb080d8703",
+      "crc32": "9ab39cc5",
+      "bytes": 68378
+    },
+    "texture:pbr:environment": {
+      "version": 1,
+      "sha256": "15c547b1d570fee3160bf9db0b08c69306f61d986beb0fa5cef790c2705dde53",
+      "crc32": "76d52d9f",
+      "bytes": 4724
+    },
+    "geometry:shore42": {
+      "version": 1,
+      "bytes": 16357,
+      "sha256": "44785701d13ca7e83166a1d272dc22ba7149f212e16fbbb6d55f61e403be6ba1",
+      "crc32": "24e4e23b"
+    },
+    "interiorPack44": {
+      "version": 1,
+      "sha256": "164cdf006a545af41e0b06c4eaa35c2f57db504b7948e4a8771f6eada6b641b7",
+      "crc32": "0d3829ae",
+      "bytes": 1035943
+    }
+  }
+}
