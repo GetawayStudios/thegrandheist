@@ -1,0 +1,35 @@
+## V30.13 — naprawa startu i publikacja
+- Wczesny ekran diagnostyczny i obsługa błędów przed inicjalizacją gry.
+- Brak przycisku startowego, brak zmian w muzyce, mapie, NPC i grafice.
+- Opcjonalny build online z wyraźnym oznaczeniem; bramka wydania odrzuca ten build.
+- Opcjonalna automatyczna publikacja GitHub Pages dopiero po zaliczeniu testów.
+- Pełny WebGL oraz podgląd ChatGPT niezweryfikowane.
+
+# V30.13 — PROMPT 44: moduły wnętrz
+
+- Nowa paczka WorldBaker: 16 wariantów domów, 7 typów budynków publicznych, moduł ogólny; 4 704 elementy, 1 505 partii z gotowymi macierzami. Dodatkowo 78 elementów schodów/windy i 172 elementy dwóch sklepów.
+- Sufity w domach i sklepie z wyposażeniem, ciągła podłoga sklepu, wizualne drzwi wejściowe w lokalach teleportowanych, wyposażenie holu, kolizje donic i lamp.
+- Wspólny import gotowych danych dla renderowania, kolizji i kamery. Przygotowanie obu pięter przy podejściu, dotychczasowa pula modeli i aktywacja pomieszczeń. Bezpieczny powrót na ulicę, ograniczenie animacji za przegrodą magazynu.
+- Wszystkie wcześniejsze 51 paczek bez zmian, razem 52. Deterministyczny eksport, testy offline i osobna bramka testów wnętrz w GitHub Actions.
+- Nie zatwierdzono wydania HTML: brak Three.js i WebGL w środowisku testowym; nie wykonano pełnego audytu wizualnego.
+
+---
+
+# V30.12 — audyt PROMPT 40–43
+
+- Przywrócone pełne paczki tekstur i zwykły tryb PBR, cieni oraz środowiska; start z niższą rozdzielczością, bez MSAA, bez przycisku i bez wymuszonego pomijania intro.
+- Naprawiona normalizacja UV widoków atlasu na podstawie rzeczywistych rozmiarów atlasu.
+- Sześć wypalonych map elewacji: subtelne przyciemnienie wnęk i narożników bez zapisywania kierunkowego cienia słońca.
+- Aktualizacja obszaru cieni po większym skoku pozycji i ograniczenie zbędnych aktualizacji; płynne światła uliczne również podczas intro.
+- Zachowane lekkie shadery wody, piany i mokrego piasku oraz lokalne animacje instancjonowanej roślinności.
+- LOD postaci i pojazdów według projekcji na ekran, histereza, pomijanie aktualizacji wybranych niewidocznych modeli, zachowanie identyfikatorów rejestru NPC.
+- Wspólny model dwuczłonowej nogi dla wybranych poziomów szczegółowości, poprawka obrotów kół na podstawie podpisanego przesunięcia wzdłuż pojazdu, interpolacja obrotów i skręt przednich kół instancji ruchu ulicznego.
+- Rozdzielone źródła, gotowe paczki, kompilator i bramka wydania w GitHub Actions.
+
+Status: część zmian przetestowana tylko numerycznie lub statycznie. Nie potwierdzono pełnego renderowania i płynności gry, wizualnego usunięcia deformacji, lewitowania, ślizgania nóg i migotania. Nie ma płynnego crossfade pomiędzy wszystkimi LOD ani jednego wspólnego rejestru dla wszystkich specjalnych postaci.
+
+## V30.13 — paczka publikacyjna GitHub Pages
+- Zachowano bez zmian kod rozgrywki i 52 paczki świata.
+- Ręczny workflow `Build and publish TGH` kompiluje samodzielny HTML i publikuje wyłącznie po zaliczeniu testów.
+- Adres strony wypisywany w podsumowaniu zadania publikacji; suma kontrolna pliku ma ścieżkę względną `index.html`.
+- Uzupełniono instrukcję wgrywania kompletnego repozytorium. Zdalny workflow nie był uruchomiony w środowisku autora.
