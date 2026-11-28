@@ -11,4 +11,13 @@ near(p.longitudinal(0,-2,0),2);near(p.longitudinal(0,2,0),-2);near(p.longitudina
 const live=(id,score)=>({l:{id,serial:1,queued:true,goal:{node:1}},serial:1,score});
 const stale=()=>({l:{serial:2,queued:false,goal:{node:1}},serial:1,score:0});
 for(let i=0;i<100;i++){const a=live('a',1),b=live('b',2),q=[...Array.from({length:i},stale),b,undefined,a];ok(p.takeRoute(q,x=>x.score)===a);ok(q.length===1&&q[0]===b);ok(p.takeRoute(q,x=>x.score)===b);ok(p.takeRoute(q,x=>x.score)===null);}
+// Cinematic vehicles: an oncoming car must both travel and face in the opposite direction.
+for(const [offset,lateral] of [[1.08,-16],[1.19,-16],[1.36,-11]]){
+ for(let i=0;i<100;i++){const u=i/100,a=p.filmPose(u,false,offset,lateral,true),b=p.filmPose(u+.01,false,offset,lateral,true),hero=p.filmPose(u,false);
+  ok(b.z>a.z,'oncoming traffic must move toward +Z');ok(a.x<0&&hero.x>0,'opposite traffic lanes');
+  near(p.longitudinal(b.x-a.x,b.z-a.z,a.a),Math.hypot(b.x-a.x,b.z-a.z));near(Math.cos(a.a-hero.a),-1);
+ }
+}
+for(const turn of [false,true])for(let i=0;i<100;i++){const u=i/100,a=p.filmPose(u,turn),b=p.filmPose(u+.00001,turn);ok(p.longitudinal(b.x-a.x,b.z-a.z,a.a)>0,'chase vehicles move nose-first');}
+const collision=p.filmPose(.48,false,.96,-2.4,true),heroImpact=p.filmPose(.48,false);near(collision.z,heroImpact.z);ok(collision.x<heroImpact.x);
 console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));

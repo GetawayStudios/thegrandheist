@@ -13,5 +13,8 @@
  function steer(a,b){return clamp(wrap(a-b)*8,-.4,.4);}
  // A stored reference survives index shifts when stale entries are removed.
  function takeRoute(queue,score){let best=null,bd=Infinity;for(let i=queue.length-1;i>=0;i--){const a=queue[i];if(!a?.l||a.serial!==a.l.serial||!a.l.queued||!a.l.goal){queue.splice(i,1);continue;}const d=score(a);if(Number.isFinite(d)&&d<bd){bd=d;best=a;}}if(!best)return null;const i=queue.indexOf(best);return i<0?null:queue.splice(i,1)[0];}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+ function filmRoute(q,turn){const radius=12;if(!turn)return {x:8,z:125-q*105,a:0};const d=q*90-32;if(d<0)return {x:8,z:12-d,a:0};if(d<radius*Math.PI/2){const a=d/radius;return {x:20-radius*Math.cos(a),z:12-radius*Math.sin(a),a:-a};}return {x:20+d-radius*Math.PI/2,z:0,a:-Math.PI/2};}
+ // Reverse progress, not just the mesh, for cars approaching from the opposite direction.
+ function filmPose(progress,turn,offset=0,lateral=0,oncoming=false){const p=filmRoute((oncoming?-progress:progress)+offset,turn);return {x:p.x+lateral*Math.cos(p.a),z:p.z-lateral*Math.sin(p.a),a:wrap(p.a+(oncoming?Math.PI:0))};}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);
