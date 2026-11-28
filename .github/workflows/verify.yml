@@ -1,1 +1,101 @@
-
+name: Build and publish TGH
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify.yml'
+      - 'src/**'
+      - 'world/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'vendor/**'
+      - 'package.json'
+  workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Publish to GitHub Pages after every test passes
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: tgh-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release-check:
+    name: Build and test game
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Verify source code and 52 world packs
+        run: npm test
+      - name: Build standalone HTML with Three.js
+        run: npm run build
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Test real WebGL, startup, audio and driving
+        run: npm run test:browser
+      - name: Test interiors and floors
+        run: node tests/interior-browser.cjs build/index.html
+      - name: Stage validated release
+        run: |
+          mkdir -p dist
+          cp build/index.html dist/index.html
+          (cd dist && sha256sum index.html > SHA256SUMS.txt)
+          touch dist/.nojekyll
+          printf '## Game checks passed\nThe standalone HTML is available in **Artifacts → TGH-V30.13-tested-HTML**.\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload tested standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: TGH-V30.13-tested-HTML
+          path: |
+            dist/index.html
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Save validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TGH-validation-reports
+          path: reports/
+          if-no-files-found: warn
+      - name: Configure GitHub Pages
+        if: ${{ success() && (github.event_name == 'push' || inputs.publish_pages) }}
+        uses: actions/configure-pages@v5
+      - name: Prepare validated site
+        if: ${{ success() && (github.event_name == 'push' || inputs.publish_pages) }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  publish:
+    name: Publish to GitHub Pages
+    if: ${{ github.event_name == 'push' || inputs.publish_pages }}
+    needs: release-check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated game
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Show game URL
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          printf '## Gra opublikowana\n\n[Otworz gre](%s)\n\nAdres: %s\n' "$PAGE_URL" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
