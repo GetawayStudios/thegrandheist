@@ -53,5 +53,9 @@
  function propertyPrice48(kind,index){const n=Math.max(0,Math.floor(index)||0);return kind==='garage'?{buy:4500+n*1500,rent:90,parking:2}:{buy:6500+(n%8)*1250,rent:120+(n%4)*30,parking:1};}
  function limbAngle48(k,angle){return k===8||k===9||k===11||k===12||k===13?angle:-angle;}
  function gait48(distance,dt,scale=1){const speed=dt>0?Math.max(0,distance)/dt:0,run=speed>2.65,stride=(run?1.38:.92)*Math.max(.5,scale);return {speed,run,stride,phase:Math.max(0,distance)/stride*tau,amount:clamp(speed/.8,0,1)};}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps,jobPickup,jobWork,jobDrive,jobTarget,jobReady,prices47,transact47,transfer48,propertyPrice48,limbAngle48,gait48};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+
+ function appraisal49(base,health,fuel,capacity,stolen=false){if(!Number.isFinite(base)||base<=0)return 0;return Math.floor(base*(.36+.19*clamp(health/100,0,1)+.025*clamp(fuel/Math.max(1,capacity),0,1))*(stolen?.7:1));}
+ function vehiclePosition49(v){return v&&[v.x,v.z,v.y,v.a].every(Number.isFinite)&&Math.abs(v.x)<=1800&&v.z>=-1800&&v.z<=2200&&v.y>=-20&&v.y<=30?{x:v.x,z:v.z,y:v.y,a:wrap(v.a)}:null;}
+ function interactionChoice50(candidates){let best=null;for(const c of candidates)if(c&&c.enabled!==false&&Number.isFinite(c.score)&&(!best||c.score<best.score))best=c;return best;}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps,jobPickup,jobWork,jobDrive,jobTarget,jobReady,prices47,transact47,transfer48,propertyPrice48,limbAngle48,gait48,appraisal49,vehiclePosition49,interactionChoice50};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);

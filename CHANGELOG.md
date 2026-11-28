@@ -1,3 +1,8 @@
+## PROMPT 49 — trwały rejestr aut
+- Stan techniczny, paliwo, lakier i pozycja własnego auta zapisywane; ograniczona pula instancji dla zaparkowanych pojazdów. Odbiór w warsztacie złodziei.
+- Salony i skupy wykorzystują istniejące dostępne budynki południowej części miasta; miejsca ekspozycyjne wybierane z wolnych obszarów poza jezdnią. Wycena lokalna zależy od stanu, paliwa, modelu i pochodzenia auta. Brak zewnętrznego AI.
+- Przejęcie nieposiadanego auta i sprzedaż skradzionego pojazdu uruchamia istniejący system zgłoszeń policji.
+
 ## PROMPT 47–48 — dopracowanie
 - Pojemność floty zależna od miejsc parkingowych posiadanych lub wynajętych nieruchomości; zachowane dotychczasowe pojazdy.
 - Bohater obraca się płynnie w kierunku rzeczywistego chodu. Ujednolicona cena paliwa.
