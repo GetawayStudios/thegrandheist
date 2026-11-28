@@ -1,3 +1,8 @@
+## PROMPT 48 — nieruchomości i animacje
+- Własność i najem istniejących domów oraz dwóch istniejących parkingów podziemnych, ceny, współrzędne adresowe, zapis stanu, schowki i 3 zestawy kolorów ubioru. Miejsca parkingowe są pojemnością logiczną, nie wydzielonymi fizycznie stanowiskami.
+- Korekta osi kończyn, faza chodu bohatera zależna od przebytej drogi, uproszczone dwie nogi w dalekim LOD. Bez nowej populacji.
+- Settings / Account: czerwony znacznik braku logowania, przyciski Sign in i Log out nieaktywne do czasu podłączenia rzeczywistego dostawcy tożsamości. Brak lokalnych haseł i fikcyjnego logowania.
+
 ## PROMPT 47 — lokalna ekonomia
 - Wspólny rejestr transakcji gotówkowych, zaokrąglenie do centów, kontrola środków i ograniczona historia identyfikatorów wypłat.
 - Nagrody rozdziałów zbalansowane jako osobisty udział gracza w łupie; starsze zapisy zachowują saldo. Bank nie zawyża statystyk przychodu i wydatków.
