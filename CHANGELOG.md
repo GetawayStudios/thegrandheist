@@ -1,3 +1,7 @@
+## PROMPT 49–50 — dopracowanie warsztatu i zapisu
+- Odbiór zapisanych pojazdów w menu warsztatu, zachowanie stanu technicznego po niepowodzeniu. Zapamiętanie zabranych aut z ekspozycji. Parking domu wyznaczany na wolnym fragmencie istniejącej mapy, bez tworzenia budynku.
+- Rejestr diagnostyczny TGHVehicleRegistry49; testy wizualne i faktyczne dostępne miejsca wymagają sprawdzenia.
+
 ## PROMPT 50 — wspólny wybór interakcji
 - Rozszerzony InteractionManager wybiera pojedynczą dostępną akcję E (drzwi, wyposażenie, pojazd, paliwo, zakupy, zadanie), uwzględniając odległość, kierunek patrzenia i stan gracza. F/T/B pozostają skrótami kompatybilności. Wczesne anulowanie wsiadania przez Esc.
 - Ruch uliczny może skierować maksymalnie dwa pojazdy do stacji, tylko przy sprawdzonej trasie wolnej od kolizji. Postój 7 s, uzupełnienie paliwa i powrót do ruchu. AI nie wyzwala efektu zapłonu dystrybutora.
