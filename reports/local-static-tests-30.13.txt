@@ -1,0 +1,7 @@
+
+> the-grand-heist-i-san-corazon@30.13.0 test
+> python3 tests/verify_source.py && node tests/policy.cjs && node tests/interiors.cjs
+
+{"scriptsSyntaxChecked": 6, "assetPacksVerified": 52, "assetBytes": 21443762, "sourceAssertions": 15, "releaseStatus": "not a browser launch test"}
+{"assertions":12089,"maxFootTargetDeviationMeters":0.03485440388839612,"mode":"pure numeric tests; no GPU or visual validation"}
+{"checks":80688,"modules":24,"reachableZones":120,"steps":20,"shopParts":{"arms":52,"market":120},"marketZones":["checkout","market","bakery","chilled","produce","stock"]}

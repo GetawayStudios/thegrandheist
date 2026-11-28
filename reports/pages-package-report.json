@@ -1,0 +1,12 @@
+{
+  "source_packs_verified": 52,
+  "numeric_and_interior_checks": 92777,
+  "source_js_scripts_checked": 7,
+  "diagnostic_html_scripts_checked": 7,
+  "workflow_yaml_and_gate_order": "passed",
+  "game_source_and_assets_unchanged": true,
+  "npm_registry_access": "failed: EAI_AGAIN",
+  "full_webgl_test": "not run: dependency unavailable",
+  "github_actions": "not run locally",
+  "status": "source distribution, remote validation required"
+}

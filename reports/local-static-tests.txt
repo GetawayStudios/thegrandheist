@@ -1,0 +1,6 @@
+
+> the-grand-heist-i-san-corazon@30.12.0 test
+> python3 tests/verify_source.py && node tests/policy.cjs
+
+{"scriptsSyntaxChecked": 6, "assetPacksVerified": 51, "assetBytes": 20407819, "sourceAssertions": 15, "releaseStatus": "not a browser launch test"}
+{"assertions":12089,"maxFootTargetDeviationMeters":0.03485440388839612,"mode":"pure numeric tests; no GPU or visual validation"}

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "TGH_I_V30_9.html",
+    "bytes": 20994370,
+    "sha256": "a0f04861889caadc99e7d8726378bd1ff8ed98c4a14c6d25438fe02d0cfacf7d",
+    "wrapped": false,
+    "syntaxScripts": 2,
+    "verifiedPacks": 50,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_I_V30_10.html",
+    "bytes": 20996737,
+    "sha256": "8d989496d6ba7ee4196b1493ff245a2abdfb50b48c07baa266f7505763106363",
+    "wrapped": false,
+    "syntaxScripts": 2,
+    "verifiedPacks": 50,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_I_V30_11.html",
+    "bytes": 16191650,
+    "sha256": "926ec9b216e316a25d3d1c7cfa5f0f20074fff36dddc5d19432bee48cbde0a5c",
+    "wrapped": true,
+    "syntaxScripts": 4,
+    "verifiedPacks": 51,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_I_V30_11_full.html",
+    "bytes": 21023619,
+    "sha256": "b94ec59a0f53d99b417b01461f10935bbefb341bf87f892d496b423f410acc79",
+    "wrapped": false,
+    "syntaxScripts": 3,
+    "verifiedPacks": 51,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_I_V30_11_NAPRAWIONA.html",
+    "bytes": 21026190,
+    "sha256": "8fe703fdec2ed783477edcca37dec825df092637028b317d250aa0f4d1e7180b",
+    "wrapped": false,
+    "syntaxScripts": 3,
+    "verifiedPacks": 51,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_LIGHT.html",
+    "bytes": 9251383,
+    "sha256": "a7afe8293de4e69cf1d86e878ce342be746fcf9d5a3331b5d7576c22bced0215",
+    "wrapped": false,
+    "syntaxScripts": 3,
+    "verifiedPacks": 51,
+    "errors": [],
+    "fullWebGL": "not tested"
+  },
+  {
+    "file": "TGH_AUTO.html",
+    "bytes": 5880385,
+    "sha256": "d87f9d0a3dc03c56c0be605a6a14327bbd1748119476a654f1aeec185acbb5d8",
+    "wrapped": false,
+    "syntaxScripts": 5,
+    "verifiedPacks": 51,
+    "errors": [],
+    "fullWebGL": "not tested"
+  }
+]

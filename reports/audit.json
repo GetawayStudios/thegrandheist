@@ -1,0 +1,104 @@
+{
+  "base": "V30.11 NAPRAWIONA (world data) + AUTO (startup source)",
+  "release": "30.12 source candidate",
+  "assetCount": 51,
+  "restoredFullTexturePacks": [
+    "texture:sand",
+    "texture:surface:wood",
+    "texture:surface:road",
+    "texture:surface:stone",
+    "texture:surface:grass"
+  ],
+  "bakedAO": [
+    {
+      "asset": "texture:facade:0",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    },
+    {
+      "asset": "texture:facade:1",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    },
+    {
+      "asset": "texture:facade:2",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    },
+    {
+      "asset": "texture:facade:3",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    },
+    {
+      "asset": "texture:facade:4",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    },
+    {
+      "asset": "texture:facade:5",
+      "width": 512,
+      "height": 512,
+      "mipLevels": 10,
+      "minimumMultiplier": 0.9144066038051657
+    }
+  ],
+  "unchangedFromFull": 45,
+  "changes": [
+    "antialias:!safeStart42,powerPreference:safeStart42?'default':'high-performance'",
+    "renderer.setPixelRatio(Math.min(devicePixelRatio||1,safeStart42?.8:1.5));",
+    "quality69=qualityLevels69[safeStart42?0:2];let qualityIndex69=safeStart42?0:2,",
+    "const fullW=1024,fullH=texturePack36.atlasSizes[r.key][1];",
+    "const count=npc.length,unit=bakedBox31(1,1,1),tire=",
+    "npcRender(true);",
+    "if(v.dormant83||vehicle95.chosen.has(v)){v.renderStamp=null;return;}const dx=v.x-viewer.x,",
+    "const stamp=v.renderStamp;if(stamp&&",
+    "stamp[4]===v.roll&&stamp[5]===v.color&&stamp[6]===v.brake&&stamp[7]===(v.speed<0)",
+    "v.renderStamp=[rx71,rz71,ry71,ra71,v.roll,v.color,v.brake,v.speed<0];",
+    "function npcMatrix(p,i,k,x,y,z,w,h,d,rx=0,rz=0){dummyNPC.position.set(x,y,z);dummyNPC.rota",
+    "npcMatrix(npcParts[3],di,k,x,.43,z,1,1,1,v.roll,Math.PI/2);npcMatrix(npcParts[4],di,k++,x,",
+    "w.roll.rotation.x-=Math.sign(speed)*Math.hypot(car.position.x-oldX,car.position.z-oldZ)/.4",
+    "const bob=amount*.025*(1-Math.cos(phase*2)),sway=amount*.025*Math.sin(phase),headY=1.65+bo",
+    "const side=n?1:-1,t=phase+(n?Math.PI:0),hip=Math.sin(t)*amount*(run?.95:.55),knee=Math.max",
+    "Math.max(.075,fy-.055),fz-.064",
+    "function buildParts74(g,style){g.userData.style=style;",
+    "function poseGroup74(g,phase,amount,run=false){let i=0;",
+    "if(g.userData.batched74)continue;g.getWorldPosition(personPos74);const near=personPos74.di",
+    "const L=.39,M=.37;\n  if(l===0){const dy=hipY-fy,r=Math.max(.08,Math.min(L+M-.0001,Math.hyp",
+    "if(l===3){writeNPC75(b,0,.48-drop*.5,-sit*.18,.16*hip,.45,.10,sit*.8,skirt?s.color:s.pants",
+    "writeNPC75(b,side*.102*hip,.48-drop*.5,.41*Math.sin(a)-sit*.22,.085*body,.43,.09*body,a,sk",
+    "const margin=6+.21*d;",
+    "const far=npcLimits75[3]*1.10;",
+    "const d=Math.hypot(e.cx78-pos.x,e.cy78-pos.y,e.cz78-pos.z),l=selectNPC75(e.distanceLod78,d",
+    "const inView=benchmark||d<=c.near||crowdVisible78(e.cx78,e.cy78+1,e.cz78,2.4,d);",
+    "const far=Math.min(1100,Math.max(520,innerHeight*.5*camera.projectionMatrix.elements[5]*2.",
+    "rp43.lod(e.distanceLod78,sc.pixels,[44,13,5,2].map(n=>n/Math.max(.6,q)))",
+    "()=>new THREE.CylinderGeometry(.47,.47,.29,14)",
+    "pivot.position.set(x,.47,z);root.add(pivot);",
+    "w.roll.rotation.x=v.roll;w.pivot.position.y=.47+q.b.rotation.z*Math.sign(w.pivot.position.",
+    "for(const v of nearbyTraffic(pos.x,pos.z,58)){",
+    "if(d<(p.near.some(q=>q.v===v)?52:44)**2)candidates.push({v,d});",
+    "timed72('Camera',()=>updateCamera94(dt));",
+    "e.m.castShadow=e.shadow&&mode==='active'&&t<=1;",
+    "const force=light41.inside||!Number.isFinite(light41.last);",
+    "function shadowTick41(now){const p=",
+    "function streetFade41(dt){const pos=(walking?hero:car).position;",
+    "function selectStreet41(){const pos=(walking?hero:car).position,",
+    "for(let i=0;i<nearbyLights.length;i++){const l=nearbyLights[i];l.intensity=0;}for(const g ",
+    "renderer.render(scene,filmCamera);",
+    "crowdSample78(rawElapsed47,dt,performance.now()-crowdFrameStart78);",
+    "function frame(){frameHandle42=",
+    "installNature42();\n$('cinemaStudio')"
+  ],
+  "releaseStatus": "blocked until real Three.js + WebGL browser tests pass"
+}

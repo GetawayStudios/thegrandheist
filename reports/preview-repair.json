@@ -1,0 +1,15 @@
+{
+  "javascript_false": {
+    "bootVisible": true,
+    "label": "Automatyczne uruchamianie gry…",
+    "message": "Uruchamianie JavaScript. Podgląd załącznika może nie obsługiwać gry 3D; pobierz plik lub użyj opublikowanej strony GitHub Pages.",
+    "errors": []
+  },
+  "javascript_true": {
+    "bootVisible": true,
+    "label": "Błąd uruchomienia",
+    "message": "Nie udało się wczytać Three.js r160. Sprawdź internet lub wybierz oryginalny plik biblioteki poniżej.",
+    "errors": []
+  },
+  "fullWebGL": "NOT VERIFIED"
+}

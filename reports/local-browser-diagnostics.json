@@ -1,0 +1,26 @@
+{
+  "missing_engine": {
+    "visible_boot": true,
+    "label": "Błąd uruchomienia",
+    "message": "Nie udało się wczytać Three.js r160. Sprawdź internet lub wybierz oryginalny plik biblioteki poniżej.",
+    "seconds": 2.313,
+    "safe_checked": false,
+    "skip_intro_checked": false,
+    "page_errors": [],
+    "webgl2": false
+  },
+  "native": {
+    "packs": 52,
+    "seconds": 1.799
+  },
+  "pako": {
+    "packs": 52,
+    "seconds": 1.319
+  },
+  "injected_webgl_failure": {
+    "visible_boot": true,
+    "message": "WebGL — sprawdź akcelerację sprzętową w przeglądarce: test WebGL unavailable",
+    "page_errors": []
+  },
+  "full_release_test": "NOT RUN — missing Three.js and no WebGL context"
+}

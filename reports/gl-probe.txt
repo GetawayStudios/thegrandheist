@@ -1,0 +1,5 @@
+['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] [False, False]
+['--use-gl=angle', '--use-angle=swiftshader-webgl', '--enable-unsafe-swiftshader'] [False, False]
+['--use-gl=angle', '--use-angle=gl'] [False, False]
+['--use-gl=desktop'] [False, False]
+['--use-gl=egl'] [False, False]
