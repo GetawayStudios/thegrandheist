@@ -1,3 +1,6 @@
+## Kampania — walidacja tras
+- Informacja o godzinach otwarcia celu we wnętrzu; kontrola wszystkich 45 nowych tras i migracji zapisów bez danych świata. Test przeglądarkowy waliduje punkty docelowe, nie pełne przejście kampanii.
+
 ## Kampania — rozszerzenie fabularne
 - 10 dotychczasowych rozdziałów jako główne punkty fabularne, 45 nowych autorskich misji pomiędzy nimi, razem 55 misji i 185 celów. Dialogi Leo, Mii, Marcusa, Mateo i Evelyn, dowody, kontakty, przygotowania i ewakuacja. E przy odbiorze/przekazaniu, inspekcje w dostępnych wnętrzach, kontakty bez pościgu. Istniejące budynki, bez dodatkowych aktywnych NPC.
 - Migracja starszych zapisów do odpowiadającej misji głównej, zachowanie identyfikatorów wypłat i ukończonej kampanii. Nowe zapisy oznaczone campaignVersion:54.
