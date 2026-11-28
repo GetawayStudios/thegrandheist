@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const p=require('../src/render-policy.js');let n=0;
+function ok(v,msg){assert.ok(v,msg);n++}function near(a,b,t=1e-8){ok(Math.abs(a-b)<t,`${a} != ${b}`)}
+const m=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+const th=[44,13,5,2];for(let z=1;z<=1000;z++){const s=p.project(m,1,1.3,720,0,0,-z,1.85);ok(s.visible);near(s.pixels,720*.5*1.3*1.85/z);const a=p.lod(4,s.pixels,th);ok(a>=0&&a<=4);if(z>1)ok(s.pixels<p.project(m,1,1.3,720,0,0,-z+1,1.85).pixels);}
+ok(!p.project(m,1,1,720,100,0,-5,2).visible);ok(!p.project(m,1,1,720,0,0,10,2).visible);ok(p.project(m,1,1,720,6,0,-5,2,{},3.2).visible);
+ok(p.project(m,1,2,1080,0,0,-30,2).pixels>p.project(m,1,1,720,0,0,-30,2).pixels);
+for(let i=0;i<4;i++){ok(p.lod(i,th[i],th)===i);ok(p.lod(i+1,th[i],th)===i+1);ok(p.lod(i,th[i]*.80,th)>=i+1);ok(p.lod(i+1,th[i]*1.20,th)<=i);}
+const o=new Float64Array(6);let maxFoot=0;for(let i=0;i<=100;i++){for(let run of [0,.5,1]){for(let a of [0,.25,.5,.75,1]){const phase=i/100,stance=.64-.17*run,hip=.881-.055*a+.013*Math.cos(phase*Math.PI*4)*a,fy=.121+(phase>stance?Math.sin(Math.PI*(phase-stance)/(1-stance))*(.12+.12*run)*a:0),fz=p.foot(phase,.92+.53*run,run)*a;const [h,k,ky,kz,ay,az]=p.leg(hip,fy,fz,o);ok([h,k,ky,kz,ay,az].every(Number.isFinite));near(Math.hypot(hip-ky,kz),.39);near(Math.hypot(ky-ay,kz-az),.37);maxFoot=Math.max(maxFoot,Math.hypot(ay-fy,az-fz));ok(ay>=.05);}}}
+near(p.longitudinal(0,-2,0),2);near(p.longitudinal(0,2,0),-2);near(p.longitudinal(3,0,0),0);near(p.longitudinal(-2,0,Math.PI/2),2);near(p.roll(0,.49,.49),-1);near(p.roll(0,-.49,.49),1);near(p.roll(0,0,.49),0);near(p.steer(0,0),0);ok(Math.abs(p.steer(-Math.PI+.02,Math.PI-.02))<.4);for(let i=-1000;i<=1000;i++)ok(Math.abs(p.roll(i,i*.1,.43))<=Math.PI+1e-10);
+console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
