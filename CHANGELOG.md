@@ -1,3 +1,8 @@
+## Konto Getaway Studios — zapis online
+- Oryginalna strona Liquid Glass w `src/account.html`, publikowana obok gry; wspólna sesja Supabase. Tabela `tgh_game_saves` z istniejącą polityką własności RLS.
+- Przy starcie zweryfikowane konto przywraca własny zapis; oddzielne klucze lokalne kont i gościa, jawna zgoda na przeniesienie starego postępu, kontrola konfliktu aktualizacji, automatyczny zapis co 15 s oraz przycisk Save to cloud i Log out.
+- Chmura jest dostępna w wersji HTTPS. Brak konta lub błąd połączenia nie blokuje lokalnej gry. Testy z rzeczywistym kontem i publikacja wymagają weryfikacji.
+
 ## PROMPT 49–50 — dopracowanie warsztatu i zapisu
 - Odbiór zapisanych pojazdów w menu warsztatu, zachowanie stanu technicznego po niepowodzeniu. Zapamiętanie zabranych aut z ekspozycji. Parking domu wyznaczany na wolnym fragmencie istniejącej mapy, bez tworzenia budynku.
 - Rejestr diagnostyczny TGHVehicleRegistry49; testy wizualne i faktyczne dostępne miejsca wymagają sprawdzenia.

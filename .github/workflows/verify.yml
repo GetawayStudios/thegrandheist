@@ -53,7 +53,8 @@ jobs:
         run: |
           mkdir -p dist
           cp build/index.html dist/index.html
-          (cd dist && sha256sum index.html > SHA256SUMS.txt)
+          cp src/account.html dist/account.html
+          (cd dist && sha256sum index.html account.html > SHA256SUMS.txt)
           touch dist/.nojekyll
           printf '## Game checks passed\nThe standalone HTML is available in **Artifacts → TGH-V30.13-tested-HTML**.\n' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload tested standalone HTML
@@ -62,6 +63,7 @@ jobs:
           name: TGH-V30.13-tested-HTML
           path: |
             dist/index.html
+            dist/account.html
             dist/SHA256SUMS.txt
           if-no-files-found: error
       - name: Save validation reports
