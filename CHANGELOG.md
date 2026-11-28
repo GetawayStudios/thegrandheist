@@ -1,3 +1,8 @@
+## Usprawnienia intro i płynności
+- Animowany tekst wstępny podczas planszy studia; pościgi i zapis gry zachowane.
+- Niższa rozdzielczość początkowa, adaptacyjna rozdzielczość intro, szybsze reagowanie trybu Auto na wolne klatki i ograniczenie powtórnego cullingu podczas intro.
+- Dodane testy zakresu rozdzielczości i tekstu. Płynność zależy od urządzenia; testy wizualne i wydajność wymagają sprawdzenia w przeglądarce.
+
 ## V30.13 — naprawa startu i publikacja
 - Wczesny ekran diagnostyczny i obsługa błędów przed inicjalizacją gry.
 - Brak przycisku startowego, brak zmian w muzyce, mapie, NPC i grafice.

@@ -20,4 +20,5 @@ for(const [offset,lateral] of [[1.08,-16],[1.19,-16],[1.36,-11]]){
 }
 for(const turn of [false,true])for(let i=0;i<100;i++){const u=i/100,a=p.filmPose(u,turn),b=p.filmPose(u+.00001,turn);ok(p.longitudinal(b.x-a.x,b.z-a.z,a.a)>0,'chase vehicles move nose-first');}
 const collision=p.filmPose(.48,false,.96,-2.4,true),heroImpact=p.filmPose(.48,false);near(collision.z,heroImpact.z);ok(collision.x<heroImpact.x);
+near(p.renderRatio(1,.7,false,'Auto'),.7);near(p.renderRatio(3,.85,false,'Auto'),1.0625);near(p.renderRatio(3,1,false,'High'),2);near(p.renderRatio(3,.85,true,'Auto'),.85);near(p.renderRatio(1,1,false,'Auto'),1);
 console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));

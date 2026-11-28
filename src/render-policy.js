@@ -16,5 +16,7 @@
  function filmRoute(q,turn){const radius=12;if(!turn)return {x:8,z:125-q*105,a:0};const d=q*90-32;if(d<0)return {x:8,z:12-d,a:0};if(d<radius*Math.PI/2){const a=d/radius;return {x:20-radius*Math.cos(a),z:12-radius*Math.sin(a),a:-a};}return {x:20+d-radius*Math.PI/2,z:0,a:-Math.PI/2};}
  // Reverse progress, not just the mesh, for cars approaching from the opposite direction.
  function filmPose(progress,turn,offset=0,lateral=0,oncoming=false){const p=filmRoute((oncoming?-progress:progress)+offset,turn);return {x:p.x+lateral*Math.cos(p.a),z:p.z-lateral*Math.sin(p.a),a:wrap(p.a+(oncoming?Math.PI:0))};}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+ // Bound device-pixel cost in Auto; preserve explicit High quality and compatibility mode.
+ function renderRatio(dpr,scale,safe,mode){const cap=safe?1:mode==='High'?2:1.25;return clamp(Math.min(Math.max(1,dpr||1),cap)*scale,.7,cap);}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);
