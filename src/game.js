@@ -1927,7 +1927,7 @@ async function compileBoot38(objects,cam){if(typeof renderer.compileAsync!=='fun
 
 function uploadBoot38(t){if(!t?.image||bootGpu38.has(t))return;renderer.initTexture(t);bootGpu38.add(t);}
 function bootBackground38(frameMs){if(!boot38.ready||exited||document.hidden)return;const now=performance.now();if(!bootPruned38){bootPruned38=true;worldAssetCache37.prune().catch(e=>console.warn('Asset prune:',e));}
- resumeInterior38();if(background38.tick(frameMs))return;
+ resumeInterior38();if(background38.tick(pendingInterior38?0:frameMs))return;
  if(frameMs>24||now-bootLastGpu38<100)return;
  while(bootGpuIndex38<bootGpuQueue38.length){const t=bootGpuQueue38[bootGpuIndex38++];if(bootGpu38.has(t))continue;bootLastGpu38=now;try{uploadBoot38(t);}catch(e){boot38.errors.push('Background GPU: '+e.message);}break;}
  if(bootGpuIndex38>=bootGpuQueue38.length){bootGpuQueue38.length=0;bootGpuIndex38=0;}}
