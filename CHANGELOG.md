@@ -1,3 +1,8 @@
+## Kampania — rozszerzenie fabularne
+- 10 dotychczasowych rozdziałów jako główne punkty fabularne, 45 nowych autorskich misji pomiędzy nimi, razem 55 misji i 185 celów. Dialogi Leo, Mii, Marcusa, Mateo i Evelyn, dowody, kontakty, przygotowania i ewakuacja. E przy odbiorze/przekazaniu, inspekcje w dostępnych wnętrzach, kontakty bez pościgu. Istniejące budynki, bez dodatkowych aktywnych NPC.
+- Migracja starszych zapisów do odpowiadającej misji głównej, zachowanie identyfikatorów wypłat i ukończonej kampanii. Nowe zapisy oznaczone campaignVersion:54.
+- Cel docelowy >70 godzin wymaga dalszych unikatowych mechanik i pomiarów pełnego przejścia. Nie deklarujemy czasu na podstawie liczby znaczników.
+
 ## Krótsza plansza studia
 - GETAWAY STUDIO przez 1 sekundę po załadowaniu gry, bez podtytułu; pozostałe ujęcia zachowują czas trwania. Cała sekwencja skrócona z 27 do 25 sekund, muzyka dopasowana do cięć.
 
