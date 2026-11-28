@@ -39,5 +39,19 @@
  const jobDrive=type=>[4,5].includes(type);
  const jobTarget=j=>j.stage===0?j.from:j.type===5&&j.stage===1?j.via:j.to;
  function jobReady(j){return !!j&&j.stage===(j.type===5?2:1)&&(!jobWork(j.type)||j.work>=12)&&(j.type!==6||j.shopping===true)&&(!jobDrive(j.type)||j.distance>=50);}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps,jobPickup,jobWork,jobDrive,jobTarget,jobReady};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+
+ const prices47=Object.freeze({fuel:2,repair:350,respray:500,vehicles:Object.freeze([8500,2200,4200,6800,15000,3900]),chapter:Object.freeze([650,900,1200,1800,2200,3500,40000,5000,7500,100000])});
+ function transact47(state,balance,amount,category,key=''){
+  if(!Number.isFinite(balance)||!Number.isFinite(amount)||Math.abs(amount)>1e9||balance<0)return null;
+  const cents=Math.round(amount*100),next=Math.round(balance*100)+cents;if(next<0||!Number.isSafeInteger(next))return null;
+  if(key&&state.receipts.includes(key))return null;
+  if(key){state.receipts.push(key);if(state.receipts.length>256)state.receipts.shift();}
+  if(category!=='bank'){if(cents>0)state.earned=Math.round(state.earned*100+cents)/100;else state.spent=Math.round(state.spent*100-cents)/100;}
+  return next/100;
+ }
+ function transfer48(source,target,index,limit=999){if(!Number.isInteger(index)||index<1||index>3||!Number.isInteger(source[index])||!Number.isInteger(target[index])||source[index]<=0||target[index]>=limit)return false;source[index]--;target[index]++;return true;}
+ function propertyPrice48(kind,index){const n=Math.max(0,Math.floor(index)||0);return kind==='garage'?{buy:4500+n*1500,rent:90,parking:2}:{buy:6500+(n%8)*1250,rent:120+(n%4)*30,parking:1};}
+ function limbAngle48(k,angle){return k===8||k===9||k===11||k===12||k===13?angle:-angle;}
+ function gait48(distance,dt,scale=1){const speed=dt>0?Math.max(0,distance)/dt:0,run=speed>2.65,stride=(run?1.38:.92)*Math.max(.5,scale);return {speed,run,stride,phase:Math.max(0,distance)/stride*tau,amount:clamp(speed/.8,0,1)};}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps,jobPickup,jobWork,jobDrive,jobTarget,jobReady,prices47,transact47,transfer48,propertyPrice48,limbAngle48,gait48};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);

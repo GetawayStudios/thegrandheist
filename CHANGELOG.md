@@ -1,3 +1,8 @@
+## PROMPT 47 — lokalna ekonomia
+- Wspólny rejestr transakcji gotówkowych, zaokrąglenie do centów, kontrola środków i ograniczona historia identyfikatorów wypłat.
+- Nagrody rozdziałów zbalansowane jako osobisty udział gracza w łupie; starsze zapisy zachowują saldo. Bank nie zawyża statystyk przychodu i wydatków.
+- Lokalny zapis nie jest zabezpieczeniem antycheat ani kontem internetowym.
+
 ## Etap VIII — dopracowanie celów i gotowości wnętrz
 - Opisy checkpointów dopasowane do fabuły, jazda miejska ograniczona do istniejącej siatki ulic; zapisy po niepowodzeniu zachowują ukończone rozdziały.
 - Przy wejściu do wnętrza zachowywany jest wybrany lokal podczas ładowania, a test weryfikuje faktyczną gotowość assetów i przygotowuje model bezpośrednio przed wejściem. Poprzedni przebieg CI zakończył się błędem Cannot enter hotel; skuteczność poprawki wymaga kolejnego testu.
