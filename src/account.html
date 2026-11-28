@@ -182,12 +182,12 @@
   };
   const fetchCloudSave = async () => {
     if (!sb || !currentUser) { setCloudSave(null); return; }
-    const { data, error } = await sb.from('tgh_game_saves').select('save_data,updated_at').eq('user_id', currentUser.id).maybeSingle();
+    const uid=currentUser.id;const { data, error } = await sb.from('tgh_game_saves').select('save_data,updated_at').eq('user_id', uid).maybeSingle();if(currentUser?.id!==uid)return;
     if (error) throw error;
     setCloudSave(data);
   };
   const updateAccountState = async user => {
-    currentUser = user;
+    if(currentUser?.id!==user?.id){selectedSave=null;$('saveFile').value='';$('fileInfo').textContent='Nie wybrano pliku.';} currentUser = user;
     setCloudSave(null);
     refreshButtons();
     if (currentUser) {

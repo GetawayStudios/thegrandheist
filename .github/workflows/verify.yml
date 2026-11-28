@@ -40,7 +40,7 @@ jobs:
       - name: Install pinned dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Verify source code and 52 world packs
-        run: npm test
+        run: npm test && node tests/cloud.cjs
       - name: Build standalone HTML with Three.js
         run: npm run build
       - name: Install test browser
