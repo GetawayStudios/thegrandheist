@@ -1,0 +1,17 @@
+{
+  "name": "the-grand-heist-i-san-corazon",
+  "version": "30.13.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tests/verify_source.py && node tests/policy.cjs && node tests/interiors.cjs",
+    "test:browser": "node tests/browser.cjs build/index.html",
+    "bake:interiors": "node tools/bake-interiors.cjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "playwright": "1.51.1"
+  }
+}
