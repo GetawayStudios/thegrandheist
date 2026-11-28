@@ -1001,7 +1001,8 @@ function renderCinema(){
  if(shot===6){cx=17;cy=1.4;cz=z-12+8*e;}
  if(shot===7){cx=2;cy=2.8;cz=z+20-10*e;}
  if(shot>=8){const v=THREE.MathUtils.clamp((t-21)/6,0,1),q=v*v*(3-2*v);cx=4;cy=5+37*q;cz=z+15+12*q;tx=lane;tz=z;}
- if(turn){const a=main.a,back=shot===5?-9:12;filmCamera.position.set(main.x+Math.sin(a)*back+Math.cos(a)*(-4),cy,main.z+Math.cos(a)*back-Math.sin(a)*(-4));filmCamera.lookAt(main.x,1,main.z);}else{filmCamera.position.set(cx,cy,cz);filmCamera.lookAt(tx,ty,tz);}// V28.57: constrain cinematic sightline to the actual road corridor.
+ // Front-facing cinematic camera: the car nose is local -Z. Keep every moving shot on the forward side of the route, including bends and the final logo.
+ if(turn){const a=main.a,back=shot===5?-9:-12;filmCamera.position.set(main.x+Math.sin(a)*back+Math.cos(a)*(-4),cy,main.z+Math.cos(a)*back-Math.sin(a)*(-4));filmCamera.lookAt(main.x,1,main.z);}else{const frontDistance=Math.max(9,Math.abs(cz-z));filmCamera.position.set(cx,cy,z-frontDistance);filmCamera.lookAt(tx,ty,tz);}// V28.57: constrain cinematic sightline to the actual road corridor.
  const filmAim57=memory73.scratch.aim.set(main.x,1.25,main.z);
  const filmOffset57=memory73.scratch.offset.copy(filmCamera.position).sub(filmAim57);
  const filmRight57=memory73.scratch.right.set(Math.cos(main.a),0,-Math.sin(main.a));
@@ -1010,7 +1011,7 @@ function renderCinema(){
  filmCamera.lookAt(filmAim57);updateWorldSectors(filmCamera);scene.updateMatrixWorld(true);
  const ray59=memory73.scratch.ray,delta59=memory73.scratch.offset.copy(filmCamera.position).sub(filmAim57);ray59.set(filmAim57,memory73.scratch.normal.copy(delta59).normalize());ray59.far=delta59.length();
  const hits59=ray59.intersectObjects(worldSectors.filter(c=>c.group.visible).map(c=>c.group),true).filter(h=>h.object.visible&&h.distance>0.3&&h.object.geometry?.type==='BoxGeometry');
- if(hits59.length)filmCamera.position.copy(filmAim57).addScaledVector(delta59.normalize(),Math.max(.8,hits59[0].distance-.65));filmCamera.lookAt(filmAim57);sky.position.copy(filmCamera.position);const night=skyU.day.value<.45;updateStreetLights(dt);streetFade41(dt);for(const g of filmCars){g.updateMatrixWorld(true);for(const l of g.children)if(l.isSpotLight){l.intensity=g.visible?(night?210:95):0;l.target.updateMatrixWorld(true);}}updateWorldSectors(filmCamera);renderer.render(scene,filmCamera);view43.introRendered++;view43.triangles=renderer.info.render.triangles;syncFilmMusic43(t);
+ if(hits59.length)filmCamera.position.copy(filmAim57).addScaledVector(delta59.normalize(),Math.max(.8,hits59[0].distance-.65));filmCamera.lookAt(filmAim57);const front43=(filmCamera.position.x-main.x)*-Math.sin(main.a)+(filmCamera.position.z-main.z)*-Math.cos(main.a);view43.introFrontMin=Math.min(view43.introFrontMin??Infinity,front43);sky.position.copy(filmCamera.position);const night=skyU.day.value<.45;updateStreetLights(dt);streetFade41(dt);for(const g of filmCars){g.updateMatrixWorld(true);for(const l of g.children)if(l.isSpotLight){l.intensity=g.visible?(night?210:95):0;l.target.updateMatrixWorld(true);}}updateWorldSectors(filmCamera);renderer.render(scene,filmCamera);view43.introRendered++;view43.triangles=renderer.info.render.triangles;syncFilmMusic43(t);
 }
 
 
@@ -3102,7 +3103,7 @@ function recycleCoconut42(g){g.removeFromParent();coconutPool42.push(g);}
 function spawnCoconut42(){if(!palms.length)return;if(!coconutPool42.length&&coconuts.length)recycleCoconut42(coconuts.shift());const g=coconutPool42.pop();if(!g)return;const p=palms[Math.floor(Math.random()*palms.length)];g.position.set(p.x+.8,5.3,p.z);coast.add(g);coconuts.push(g);}
 
 installNature42();
-window.TGHRelease43={stats:()=>({stage:TGHOpenRepair.stage,frames:view43.frames,gameFrames:view43.rendered,introFrames:view43.introRendered,audioStarted:view43.audioStarted,audioState:studioAudio?.state??null,triangles:view43.triangles,culledTraffic:view43.culledTraffic,culledDirect:view43.culledDirect,directPoses:view43.poses,stableNPCs:npcRegistry75.length,uniqueNPCs:npcById75.size,quality:qualityIndex69,renderPixelRatio:renderer.getPixelRatio(),introSeconds:filmTime42,safe:safeStart42,shadowEnabled:renderer.shadowMap.enabled,engine:String(THREE.REVISION),contextLost:renderer.getContext().isContextLost(),position:{x:car.position.x,y:car.position.y,z:car.position.z},speed,walking}),identity:id=>window.TGHNPCLOD75.identity(id)};
+window.TGHRelease43={stats:()=>({stage:TGHOpenRepair.stage,frames:view43.frames,gameFrames:view43.rendered,introFrames:view43.introRendered,audioStarted:view43.audioStarted,audioState:studioAudio?.state??null,triangles:view43.triangles,culledTraffic:view43.culledTraffic,culledDirect:view43.culledDirect,directPoses:view43.poses,stableNPCs:npcRegistry75.length,uniqueNPCs:npcById75.size,quality:qualityIndex69,renderPixelRatio:renderer.getPixelRatio(),introSeconds:filmTime42,introFrontMin:view43.introFrontMin??null,safe:safeStart42,shadowEnabled:renderer.shadowMap.enabled,engine:String(THREE.REVISION),contextLost:renderer.getContext().isContextLost(),position:{x:car.position.x,y:car.position.y,z:car.position.z},speed,walking}),identity:id=>window.TGHNPCLOD75.identity(id)};
 $('cinemaStudio').classList.add('studioWaiting');unlockScore62();
 oceanUpdate55(0);
 interiorManager.detachShops();await prepareWorldGraphics();$('cinemaStudio').classList.remove('studioWaiting');cinemaStart=performance.now();lastFilmFrame=cinemaStart;filmAdjust=cinemaStart;TGHOpenRepair.stage=cinemaActive?'intro':'game';if(cinemaActive)unlockScore62();frame();
