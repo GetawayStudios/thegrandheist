@@ -1,3 +1,8 @@
+## Obrzeża San Corazon i drzwi
+- Istniejące wylotowe ulice: dodatkowe odcinki chodników, latarnie z dotychczasową pulą oświetlenia i drewniane ławki do siadania (E, ruch wstaje). Bez nowych budynków.
+- 21 pieszych i 8 samochodów w ograniczonej populacji obrzeży, istniejące renderowanie LOD i kontrola ruchu. Lokalne kolizje i widoczność wyposażenia.
+- Płynny obrót drzwi wejściowych, bez natychmiastowego przygotowania drugiego piętra przy wejściu. Testy logiki i składni; płynność i rzeczywiste rozmieszczenie do weryfikacji WebGL.
+
 ## Konto Getaway Studios — zapis online
 - Oryginalna strona Liquid Glass w `src/account.html`, publikowana obok gry; wspólna sesja Supabase. Tabela `tgh_game_saves` z istniejącą polityką własności RLS.
 - Przy starcie zweryfikowane konto przywraca własny zapis; oddzielne klucze lokalne kont i gościa, jawna zgoda na przeniesienie starego postępu, kontrola konfliktu aktualizacji, automatyczny zapis co 15 s oraz przycisk Save to cloud i Log out.
