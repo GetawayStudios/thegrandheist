@@ -33,5 +33,11 @@
    this.step++;this.work=this.elapsed=0;if(!this.goal(chapter)){this.reset();return 'complete';}return 'checkpoint';
   }
  }
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+
+ const jobPickup=type=>[0,4,5].includes(type);
+ const jobWork=type=>[2,3,7].includes(type);
+ const jobDrive=type=>[4,5].includes(type);
+ const jobTarget=j=>j.stage===0?j.from:j.type===5&&j.stage===1?j.via:j.to;
+ function jobReady(j){return !!j&&j.stage===(j.type===5?2:1)&&(!jobWork(j.type)||j.work>=12)&&(j.type!==6||j.shopping===true)&&(!jobDrive(j.type)||j.distance>=50);}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute,filmRoute,filmPose,renderRatio,MissionManager,chapterSteps,jobPickup,jobWork,jobDrive,jobTarget,jobReady};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);

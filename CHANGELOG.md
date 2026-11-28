@@ -1,3 +1,7 @@
+## Etap VIII — PROMPT 46 (pierwsza iteracja)
+- Rozszerzenie Żyjącego świata o taxi, wyścig na czas z checkpointem, zakupy z rzeczywistą płatnością oraz pomoc podczas wydarzenia miejskiego. Limit lokalnych aktorów bez zmian.
+- Zadania korzystają z istniejących lokacji, pojazdów, menu i zapisu. Transport pasażera jest reprezentowany stanem zadania; bez animacji wsiadania NPC. Testy logiki zaliczone, pełna weryfikacja w przeglądarce nadal wymagana.
+
 ## Etap VIII — PROMPT 45 (pierwsza iteracja)
 - Wspólny MissionManager: dziesięć zachowanych rozdziałów, cele piesze i samochodowe, checkpointy, ucieczki, zapis i ponowienie misji.
 - Testy logiki misji; pełne przejście kampanii i wizualna weryfikacja nadal wymagane.
