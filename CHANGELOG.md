@@ -1,3 +1,7 @@
+## Etap VIII — dopracowanie celów i gotowości wnętrz
+- Opisy checkpointów dopasowane do fabuły, jazda miejska ograniczona do istniejącej siatki ulic; zapisy po niepowodzeniu zachowują ukończone rozdziały.
+- Przy wejściu do wnętrza zachowywany jest wybrany lokal podczas ładowania, a test weryfikuje faktyczną gotowość assetów i przygotowuje model bezpośrednio przed wejściem. Poprzedni przebieg CI zakończył się błędem Cannot enter hotel; skuteczność poprawki wymaga kolejnego testu.
+
 ## Etap VIII — PROMPT 46 (pierwsza iteracja)
 - Rozszerzenie Żyjącego świata o taxi, wyścig na czas z checkpointem, zakupy z rzeczywistą płatnością oraz pomoc podczas wydarzenia miejskiego. Limit lokalnych aktorów bez zmian.
 - Zadania korzystają z istniejących lokacji, pojazdów, menu i zapisu. Transport pasażera jest reprezentowany stanem zadania; bez animacji wsiadania NPC. Testy logiki zaliczone, pełna weryfikacja w przeglądarce nadal wymagana.
