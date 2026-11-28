@@ -1,3 +1,8 @@
+## PROMPT 50 — wspólny wybór interakcji
+- Rozszerzony InteractionManager wybiera pojedynczą dostępną akcję E (drzwi, wyposażenie, pojazd, paliwo, zakupy, zadanie), uwzględniając odległość, kierunek patrzenia i stan gracza. F/T/B pozostają skrótami kompatybilności. Wczesne anulowanie wsiadania przez Esc.
+- Ruch uliczny może skierować maksymalnie dwa pojazdy do stacji, tylko przy sprawdzonej trasie wolnej od kolizji. Postój 7 s, uzupełnienie paliwa i powrót do ruchu. AI nie wyzwala efektu zapłonu dystrybutora.
+- Testy jednostkowe logiki, bez potwierdzenia wizualnego tras i wszystkich interakcji.
+
 ## PROMPT 49 — trwały rejestr aut
 - Stan techniczny, paliwo, lakier i pozycja własnego auta zapisywane; ograniczona pula instancji dla zaparkowanych pojazdów. Odbiór w warsztacie złodziei.
 - Salony i skupy wykorzystują istniejące dostępne budynki południowej części miasta; miejsca ekspozycyjne wybierane z wolnych obszarów poza jezdnią. Wycena lokalna zależy od stanu, paliwa, modelu i pochodzenia auta. Brak zewnętrznego AI.
