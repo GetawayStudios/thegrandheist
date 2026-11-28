@@ -8,6 +8,7 @@ for p in list((ROOT/'src').glob('*.js'))+list((ROOT/'vendor').glob('*.js')):
     subprocess.run(['node','--check',str(p)],check=True);count+=1
 s=(ROOT/'src/game.js').read_text();startup=(ROOT/'src/startup.js').read_text();shell=(ROOT/'src/shell.html').read_text()
 assert 'id="safeStart42" type="checkbox">' in shell and "b.skip=()=>false" in (ROOT/'src/boot.js').read_text() and 'id="skipIntro38"' not in shell and 'skipFilm38' not in s
+assert 'soundNotice44' not in s and 'body.cinematic > :not(#cinema)' in shell
 assert 'if(p.env&&!safeStart42)' in s and 'if(safeStart42)return m;m.normalMap=' in s
 assert 'renderer.shadowMap.enabled=!safeStart42' in s and "if(!safeStart42){seaShader55" in s
 assert 'screen43(e.cx78' in s and 'rp43.lod(e.distanceLod78' in s and 'npcById75.set(id,e)' in s and 'Object.defineProperty(p,\'npcId75\'' in s
