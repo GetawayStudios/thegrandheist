@@ -11,5 +11,7 @@
  function longitudinal(dx,dz,heading){return -(dx*Math.sin(heading)+dz*Math.cos(heading));}
  function roll(angle,travel,radius){return wrap(angle-travel/Math.max(.01,radius));}
  function steer(a,b){return clamp(wrap(a-b)*8,-.4,.4);}
- const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+ // A stored reference survives index shifts when stale entries are removed.
+ function takeRoute(queue,score){let best=null,bd=Infinity;for(let i=queue.length-1;i>=0;i--){const a=queue[i];if(!a?.l||a.serial!==a.l.serial||!a.l.queued||!a.l.goal){queue.splice(i,1);continue;}const d=score(a);if(Number.isFinite(d)&&d<bd){bd=d;best=a;}}if(!best)return null;const i=queue.indexOf(best);return i<0?null:queue.splice(i,1)[0];}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau,takeRoute};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
 })(typeof globalThis==='object'?globalThis:this);

@@ -7,4 +7,8 @@ ok(p.project(m,1,2,1080,0,0,-30,2).pixels>p.project(m,1,1,720,0,0,-30,2).pixels)
 for(let i=0;i<4;i++){ok(p.lod(i,th[i],th)===i);ok(p.lod(i+1,th[i],th)===i+1);ok(p.lod(i,th[i]*.80,th)>=i+1);ok(p.lod(i+1,th[i]*1.20,th)<=i);}
 const o=new Float64Array(6);let maxFoot=0;for(let i=0;i<=100;i++){for(let run of [0,.5,1]){for(let a of [0,.25,.5,.75,1]){const phase=i/100,stance=.64-.17*run,hip=.881-.055*a+.013*Math.cos(phase*Math.PI*4)*a,fy=.121+(phase>stance?Math.sin(Math.PI*(phase-stance)/(1-stance))*(.12+.12*run)*a:0),fz=p.foot(phase,.92+.53*run,run)*a;const [h,k,ky,kz,ay,az]=p.leg(hip,fy,fz,o);ok([h,k,ky,kz,ay,az].every(Number.isFinite));near(Math.hypot(hip-ky,kz),.39);near(Math.hypot(ky-ay,kz-az),.37);maxFoot=Math.max(maxFoot,Math.hypot(ay-fy,az-fz));ok(ay>=.05);}}}
 near(p.longitudinal(0,-2,0),2);near(p.longitudinal(0,2,0),-2);near(p.longitudinal(3,0,0),0);near(p.longitudinal(-2,0,Math.PI/2),2);near(p.roll(0,.49,.49),-1);near(p.roll(0,-.49,.49),1);near(p.roll(0,0,.49),0);near(p.steer(0,0),0);ok(Math.abs(p.steer(-Math.PI+.02,Math.PI-.02))<.4);for(let i=-1000;i<=1000;i++)ok(Math.abs(p.roll(i,i*.1,.43))<=Math.PI+1e-10);
+// Removing lower-index stale requests must not invalidate the selected entry.
+const live=(id,score)=>({l:{id,serial:1,queued:true,goal:{node:1}},serial:1,score});
+const stale=()=>({l:{serial:2,queued:false,goal:{node:1}},serial:1,score:0});
+for(let i=0;i<100;i++){const a=live('a',1),b=live('b',2),q=[...Array.from({length:i},stale),b,undefined,a];ok(p.takeRoute(q,x=>x.score)===a);ok(q.length===1&&q[0]===b);ok(p.takeRoute(q,x=>x.score)===b);ok(p.takeRoute(q,x=>x.score)===null);}
 console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
