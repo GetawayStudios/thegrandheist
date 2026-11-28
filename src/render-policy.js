@@ -1,0 +1,15 @@
+/* TGH 43 — pure rendering policies, shared by the runtime and tests. */
+(function(root){'use strict';
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const tau=Math.PI*2;
+ function wrap(a){return Math.atan2(Math.sin(a),Math.cos(a));}
+ function lod(old,px,thresholds,h=.12){let n=clamp(Number.isInteger(old)?old:thresholds.length,0,thresholds.length);px=Math.max(0,Number.isFinite(px)?px:0);while(n>0&&px>=thresholds[n-1]*(1+h))n--;while(n<thresholds.length&&px<thresholds[n]*(1-h))n++;return n;}
+ // View space depth, not the distance to the player. Keep a small conservative screen margin.
+ function project(m,projX,projY,heightPx,x,y,z,worldHeight,out={},radius=worldHeight*.72){const vx=m[0]*x+m[4]*y+m[8]*z+m[12],vy=m[1]*x+m[5]*y+m[9]*z+m[13],depth=-(m[2]*x+m[6]*y+m[10]*z+m[14]);const d=Math.max(.15,depth);out.depth=depth;out.pixels=depth+radius<=0?0:heightPx*.5*projY*worldHeight/d;out.visible=depth+radius>.15&&Math.abs(vx*projX)<=d*1.12+radius*Math.abs(projX)&&Math.abs(vy*projY)<=d*1.12+radius*Math.abs(projY);return out;}
+ function foot(c,stride,run){c=((c%1)+1)%1;const stance=.64-.17*clamp(run,0,1);if(c<stance)return (c-stance*.5)*stride;const t=(c-stance)/(1-stance),s=t*t*(3-2*t);return (stance*.5-stance*s)*stride;}
+ function leg(hipY,footY,footZ,out){const L=.39,M=.37,dy=hipY-footY,r=clamp(Math.hypot(dy,footZ),.08,L+M-.0001),a=Math.atan2(-footZ,dy),off=Math.acos(clamp((L*L+r*r-M*M)/(2*L*r),-1,1)),inner=Math.acos(clamp((M*M+r*r-L*L)/(2*M*r),-1,1));const h=a+off,k=a-inner,ky=hipY-L*Math.cos(h),kz=-L*Math.sin(h);out[0]=h;out[1]=k;out[2]=ky;out[3]=kz;out[4]=ky-M*Math.cos(k);out[5]=kz-M*Math.sin(k);return out;}
+ function longitudinal(dx,dz,heading){return -(dx*Math.sin(heading)+dz*Math.cos(heading));}
+ function roll(angle,travel,radius){return wrap(angle-travel/Math.max(.01,radius));}
+ function steer(a,b){return clamp(wrap(a-b)*8,-.4,.4);}
+ const api={clamp,wrap,lod,project,foot,leg,longitudinal,roll,steer,tau};if(typeof module==='object'&&module.exports)module.exports=api;else root.TGHRenderPolicy43=Object.freeze(api);
+})(typeof globalThis==='object'?globalThis:this);
