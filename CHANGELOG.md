@@ -1,3 +1,7 @@
+## PROMPT 47–48 — dopracowanie
+- Pojemność floty zależna od miejsc parkingowych posiadanych lub wynajętych nieruchomości; zachowane dotychczasowe pojazdy.
+- Bohater obraca się płynnie w kierunku rzeczywistego chodu. Ujednolicona cena paliwa.
+
 ## PROMPT 48 — nieruchomości i animacje
 - Własność i najem istniejących domów oraz dwóch istniejących parkingów podziemnych, ceny, współrzędne adresowe, zapis stanu, schowki i 3 zestawy kolorów ubioru. Miejsca parkingowe są pojemnością logiczną, nie wydzielonymi fizycznie stanowiskami.
 - Korekta osi kończyn, faza chodu bohatera zależna od przebytej drogi, uproszczone dwie nogi w dalekim LOD. Bez nowej populacji.
