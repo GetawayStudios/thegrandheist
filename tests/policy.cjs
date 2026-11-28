@@ -26,4 +26,35 @@ const retry=new p.MissionManager();retry.restore(0,2);ok(retry.tick(0,241,{wante
 ok(!p.jobReady({type:6,stage:1,shopping:false}));ok(p.jobReady({type:6,stage:1,shopping:true}));ok(!p.jobReady({type:4,stage:1,distance:49}));ok(p.jobReady({type:4,stage:1,distance:50}));ok(p.jobTarget({type:5,stage:1,from:'a',via:'b',to:'c'})==='b');ok(!p.jobReady({type:5,stage:1,distance:100}));ok(p.jobReady({type:5,stage:2,distance:100}));ok(!p.jobReady({type:7,stage:1,work:11}));ok(p.jobReady({type:7,stage:1,work:12}));
 const economy={receipts:[],earned:0,spent:0};near(p.transact47(economy,100,-25.15,'food'),74.85);near(economy.spent,25.15);ok(p.transact47(economy,10,-11,'food')===null);near(p.transact47(economy,10,50,'job','job:1'),60);ok(p.transact47(economy,60,50,'job','job:1')===null);near(economy.earned,50);near(p.transact47(economy,60,-10,'bank'),50);near(economy.spent,25.15);
 const inv=[1,3,0,1],locker=[0,0,0,0];ok(p.transfer48(inv,locker,1));ok(inv[1]===2&&locker[1]===1);ok(!p.transfer48(inv,locker,0));ok(p.transfer48(locker,inv,1));ok(inv[1]===3&&locker[1]===0);ok(!p.transfer48(locker,inv,1));near(p.limbAngle48(8,.4),.4);near(p.gait48(.92,.5).phase,Math.PI*2);near(p.gait48(0,.1).amount,0);
-ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy>p.propertyPrice48('home',0).buy);for(const k of [8,9,11,12])near(p.limbAngle48(k,.5),.5);near(p.limbAngle48(3,.5),-.5);ok(p.appraisal49(8500,100,60,60)>p.appraisal49(8500,30,10,60));ok(p.appraisal49(8500,100,60,60,true)<p.appraisal49(8500,100,60,60));ok(p.appraisal49(8500,100,60,60)<8500);ok(p.vehiclePosition49({x:5,z:8,y:.14,a:0}).x===5);ok(p.vehiclePosition49({x:Infinity,z:8,y:.14,a:0})===null);ok(p.interactionChoice50([{score:2},{score:1,enabled:false},{score:1.5}]).score===1.5);const edge52=p.edgePaths52([-450,-300,-150,0,150,300,450],[34,24,15,44,24,15,34]);ok(edge52.length===42);for(const q of edge52){near(Math.abs(q.walk-q.edge),3);ok(Math.abs(q.a)>=482&&Math.abs(q.b)<=550);ok(q.axis===1||q.end===-1);}near(p.doorMotion52(0,1,.1),.32);near(p.doorMotion52(.95,1,.1),1);near(p.doorMotion52(.1,0,.1),0);console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
+ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy>p.propertyPrice48('home',0).buy);for(const k of [8,9,11,12])near(p.limbAngle48(k,.5),.5);near(p.limbAngle48(3,.5),-.5);ok(p.appraisal49(8500,100,60,60)>p.appraisal49(8500,30,10,60));ok(p.appraisal49(8500,100,60,60,true)<p.appraisal49(8500,100,60,60));ok(p.appraisal49(8500,100,60,60)<8500);ok(p.vehiclePosition49({x:5,z:8,y:.14,a:0}).x===5);ok(p.vehiclePosition49({x:Infinity,z:8,y:.14,a:0})===null);ok(p.interactionChoice50([{score:2},{score:1,enabled:false},{score:1.5}]).score===1.5);const edge52=p.edgePaths52([-450,-300,-150,0,150,300,450],[34,24,15,44,24,15,34]);ok(edge52.length===42);for(const q of edge52){near(Math.abs(q.walk-q.edge),3);ok(Math.abs(q.a)>=482&&Math.abs(q.b)<=550);ok(q.axis===1||q.end===-1);}near(p.doorMotion52(0,1,.1),.32);near(p.doorMotion52(.95,1,.1),1);near(p.doorMotion52(.1,0,.1),0);
+ // PROMPT 52: run the actual procedural pose and movement code in isolation.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const src=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
+  function section(a,b){const start=src.indexOf(a),end=src.indexOf(b,start);ok(start>=0&&end>start,'missing animation section');return src.slice(start,end);}
+  const mesh=()=>({position:{x:0,y:0,z:0,set(x,y,z){Object.assign(this,{x,y,z});}},rotation:{x:0}});
+  const heroMeshes=new Map(Array.from({length:12},(_,i)=>[16+i,mesh()]));
+  const frames=[],hero={position:{x:0,y:.14,z:0}};
+  const ctx=vm.createContext({rp43:p,legScratch43:new Float64Array(6),hero,heroMeshes,heroHeading:0,jump:0,walkPhase:0,heroGait:0,heroRun52:0,groundY:()=>.14,poseHero:(phase,amount,run,feet)=>frames.push({phase,amount,run,feet:feet&&feet.map(f=>({...f}))})});
+  vm.runInContext(section('function personPose(', 'shapes74.push(ellipsoid);')+section('const heroFeet52=', 'function poseHero('),ctx);
+  const style={skin:1,color:2,pants:3,hair:4,trim:5,longSleeve:true};
+  function render(run,feet){const result=new Map();ctx.personPose((k,n,x,y,z,sx,sy,sz,rx)=>result.set(k*2+n,[x,y,z,sx,sy,sz,rx]),style,.5,1,run,feet);return result;}
+  const a=render(.49),b=render(.51);
+  for(const [k,v] of a){ok(v.every(Number.isFinite));ok(b.get(k).every(Number.isFinite));ok(v.every((x,i)=>Math.abs(x-b.get(k)[i])<.05),'walk/run continuity');}
+  const targets=[{y:.17,z:.21},{y:.21,z:-.24}],pose=render(.5,targets);
+  for(let i=0;i<2;i++){near(pose.get(20+i)[1],targets[i].y-.055,.002);near(pose.get(20+i)[2],targets[i].z-.064,.002);}
+  let planted=0,previous=null;
+  for(let i=0;i<180;i++){hero.position.z-=2.1/60;ctx.heroLocomotion52(1/60,2.1/60);const f=frames.at(-1);if(previous)for(let k=0;k<2;k++){const a=previous.feet[k],b=f.feet[k];if(a.plant&&b.plant&&a.wz===b.wz){near(hero.position.z+b.z,b.wz,.002);planted++;}}previous=f;}
+  ok(planted>50,'stance foot locks tested');ok(frames.at(-1).run<.02);
+  for(let i=0;i<60;i++){hero.position.z-=6.5/60;ctx.heroLocomotion52(1/60,6.5/60);}ok(frames.at(-1).run>.98);
+  for(let i=0;i<90;i++)ctx.heroLocomotion52(1/60,0);ok(frames.at(-1).amount<.002);
+  for(const ankle of [.42,.51,.66]){ctx.heroSeatPose52(1,0,ankle);for(let n=0;n<2;n++){const foot=heroMeshes.get(20+n);near(foot.position.y,ankle-.055,.002);ok(Number.isFinite(heroMeshes.get(16+n).rotation.x));}}
+  ctx.heroSeatPose52(0);near(heroMeshes.get(20).position.y,.066,.002);
+  // A collision rectangle models the vehicle. Approach must route around it.
+  ctx.walkBlocked=(x,z)=>Math.abs(x)<1.67&&Math.abs(z)<2.66;
+  vm.runInContext(section('function entryPath52(', 'function updateEntry('),ctx);
+  const route=ctx.entryPath52({x:0,z:0,a:0,start:{x:2.05,z:0}},-2.05,0);
+  ok(route&&route.pts.length>2);ok(route.length>4.1);
+  ctx.walkBlocked=()=>true;ok(ctx.entryPath52({x:0,z:0,a:0,start:{x:2.05,z:0}},-2.05,0)===null);
+ }
+ console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
