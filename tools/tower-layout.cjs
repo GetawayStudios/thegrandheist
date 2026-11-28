@@ -1,0 +1,13 @@
+module.exports=function(){
+class Group{constructor(){this.children=[];}add(o){this.children.push(o);}}
+const THREE={Group,PointLight:class{constructor(){this.position={set(){}};this.light=true;}}};const dark65="dark65",wood65="wood65",metal="metal",wall65="wall65",glass65="glass65";function stairHeight87(z){return .30+Math.max(0,Math.min(20,Math.ceil((-z-9.6)/6.3*20-1e-8)))*3.72/20;}
+function box87(parent,x,y,z,w,h,d,mat){const o={x,y,z,w,h,d,mat,rotation:{x:0}};parent.add(o);return o;}
+function buildTower87(){const g=new THREE.Group(),deck=(x,z,w,d,y)=>box87(g,x,y-.12,z,w,.24,d,dark65);for(let l=0;l<2;l++){const y=.30+l*3.72;deck(-.25,-12.75,3.35,9.85,y);deck(4.14,-12.75,.62,9.85,y);deck(2.83,-9.98,2.85,4.14,y);deck(2.83,-16.31,2.85,2.62,y);deck(-3.23,-16.76,2.42,1.74,y);if(!l)deck(-3.23,-8.7,2.42,1.8,y);}
+ for(let i=0;i<20;i++){const y=.30+(i+1)*3.72/20,z=-9.6-(i+.5)*6.3/20;box87(g,-3.15,y-.095,z,2.2,.19,.32,wood65);}
+ // Rails separate the opening and stair flight from the upper corridor.
+ for(let i=0;i<=10;i++){const z=-9.72-i*.60,y=stairHeight87(z);box87(g,-1.98,y+.47,z,.07,.94,.07,metal);box87(g,-1.79,4.48,z,.06,.92,.06,metal);}const rail=box87(g,-1.98,3.05,-12.75,.09,.09,7.28,metal);rail.rotation.x=-Math.atan2(3.72,6.3);box87(g,-1.79,4.97,-12.75,.09,.09,6.3,metal);box87(g,-3.15,4.97,-9.59,2.2,.09,.09,metal);
+ // Shaft walls and two landing doors; cabin moves independently.
+ for(const z of [-15,-12.15])box87(g,2.72,3.85,z,2.5,7.1,.16,dark65);box87(g,3.95,3.85,-13.575,.16,7.1,2.85,dark65);const landing=[];for(let l=0;l<2;l++){const y=.30+l*3.72;box87(g,1.48,y+2.99,-13.575,.18,.72,2.85,wall65);for(const z of [-14.77,-12.38])box87(g,1.48,y+1.36,z,.18,2.72,.39,dark65);landing.push([-1,1].map(s=>box87(g,1.48,y+1.35,-13.575+s*.60,.12,2.7,1.18,metal)));box87(g,1.34,y+1.15,-11.98,.12,.30,.18,glass65);}
+ const cab=new THREE.Group();g.add(cab);box87(cab,2.72,-.10,-13.575,2.35,.20,2.65,dark65);box87(cab,2.72,2.64,-13.575,2.35,.14,2.65,wall65);box87(cab,3.84,1.32,-13.575,.14,2.64,2.65,wall65);for(const z of [-14.85,-12.30])box87(cab,2.72,1.32,z,2.25,2.64,.12,wall65);const doors=[-1,1].map(s=>box87(cab,1.61,1.31,-13.575+s*.60,.10,2.62,1.18,metal));const light=new THREE.PointLight(0xffe6c5,24,9,2);light.position.set(0,3,-11);g.add(light);return {g,cab,doors,landing,light};}
+
+const t=buildTower87();const encode=o=>({...o,rotation:o.rotation.x});const cab=t.cab.children.map(encode),parts=t.g.children.filter(o=>o!==t.cab&&!o.light).map(encode);return {parts,cab,doors:t.doors.map(o=>t.cab.children.indexOf(o)),landing:t.landing.map(a=>a.map(o=>t.g.children.filter(q=>q!==t.cab&&!q.light).indexOf(o)))};};
