@@ -111,4 +111,23 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   home.ambulance={x:525,z:500};near(ctx.serviceBase55('ambulance').x,525);near(ctx.serviceBase55('ambulance').z,500);ok(vm.runInContext('removedHospital56.building===old',ctx));ok(!ctx.publicKind89(future));
   ok(source.includes('a.route=serviceRoute84(a.g.position,a.home)'));ok(source.includes("const h=serviceBase55(q.kind)"));ok(!source.includes("facility('ambulance',"));ok(source.indexOf('demolishHospital56();')<source.indexOf('// Batch static primitive geometry'));
  }
+ 
+ // Hospital update 03: test actual parcel planner, surface union, ramps and access sweeps.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8'),start=source.indexOf('function campusRect57('),end=source.indexOf('function mountCampus57(',start);ok(start>=0&&end>start);
+  const c=vm.createContext({});vm.runInContext(source.slice(start,end),c);
+  const coords=[-450,-300,-150,0,150,300,450],widths=[34,24,15,44,24,15,34],land=(x,z)=>Math.abs(x)<595&&z> -595&&z< -475,clear=()=>true;
+  const site=c.chooseCampus57(coords,widths,clear,land,[]);ok(site!==null);near(site.x,225);near(site.z,-524);near(site.pad.w,96);near(site.pad.d,86);
+  ok(site.streetPublic.x===150&&site.streetAmbulance.x===300);ok(site.streetAmbulance.z>=-560);ok(site.parking.length===2);ok(site.parking[0].kind==='patients'&&site.parking[1].kind==='staff');
+  ok(c.chooseCampus57(coords,widths,()=>false,land,[])===null);ok(c.chooseCampus57(coords,widths,clear,()=>false,[])===null);
+  const next=c.chooseCampus57(coords,widths,clear,land,[{x:site.x,z:site.z}]);ok(next&&next.x!==site.x);
+  const alternate=c.chooseCampus57(coords,widths,r=>r.x<0,land,[]);ok(alternate&&alternate.x<0);
+  near(c.campusHeight57(site,site.foundation.x,site.foundation.z),.22);near(c.campusHeight57(site,site.publicTarget.x,site.publicTarget.z),.16);near(c.campusHeight57(site,site.pedestrian.x,site.pedestrian.z),.36);ok(c.campusHeight57(site,0,0)===null);
+  const edge=site.publicDrive.x-site.publicDrive.w/2;near(c.campusDriveY57(site,edge,site.streetPublic.z),.16);near(c.campusDriveY57(site,edge+3,site.streetPublic.z),.39);near(c.campusDriveY57(site,edge+10,site.streetPublic.z),.16);
+  const pieces=c.campusUnion57([{x:0,z:0,w:4,d:4},{x:2,z:0,w:4,d:4}]);near(pieces.reduce((n,r)=>n+r.w*r.d,0),24);
+  for(const a of site.drives)ok(c.campusUnion57(site.drives).some(b=>c.campusContains57(b,a.x,a.z)));
+  ok(c.campusSweep57(site.streetPublic,site.publicTarget,()=>true));ok(!c.campusSweep57(site.streetPublic,site.publicTarget,x=>x<180||x>186));
+  ok(source.includes('mountCampus57();\nnavPaintCoast80();lifeInit79();'));ok(source.includes("dispatch:Object.freeze({x:-300,z:-150})"));
+ }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
