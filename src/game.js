@@ -1811,7 +1811,7 @@ function legacyWorldSectors68(cam){
 // V28.68: persistent sector index and distance tiers; no geometry allocation during play.
 const sectorIndex68=new Map(),active68=new Set(worldSectors),dir68=new THREE.Vector3(),pred68=new THREE.Vector3(),last68=new THREE.Vector3();
 const tierLimits68=[80,180,350,600];let lastTime68=0,legacy68=true;
-for(const c of worldSectors){
+function registerSector68(c){
  c.tier68=-1;c.members68=[];
  for(const m of c.group.children){
   const b=new THREE.Box3().setFromObject(m),p=m.geometry?.parameters;
@@ -1826,7 +1826,9 @@ for(const c of worldSectors){
  for(let x=Math.floor(c.bounds.min.x/100);x<=Math.floor(c.bounds.max.x/100);x++)for(let z=Math.floor(c.bounds.min.z/100);z<=Math.floor(c.bounds.max.z/100);z++){
   const k=x+':'+z;if(!sectorIndex68.has(k))sectorIndex68.set(k,[]);sectorIndex68.get(k).push(c);
  }
+ active68.add(c);
 }
+for(const c of worldSectors)registerSector68(c);
 // V28.70: immutable batches scoped to existing sectors and LOD classifications.
 const batchStats70={meshes:0,batches:0,instances:0};
 function batchSector70(c){
@@ -1867,7 +1869,10 @@ function tier68(c,d){let t=c.tier68;if(t<0){t=0;while(t<4&&d>tierLimits68[t])t++
 // V30.4 — predictive visibility and lazy realization of offline facade batches.
 // Collision and navigation remain resident and are never owned by a visual sector.
 const stream35={ready:new Set(),nextReady:new Set(),plan:null,lastX:0,lastZ:0,lastTime:0,updates:0,readyCount:0,panorama:0,active:0,route:0,ms:0,peakMs:0,facadeCreated:0,facadeReady:0,facadeDeferred:0,facadeFallback:false};
-for(const c of worldSectors){c.hasPanorama35=c.members68.some(e=>e.base&&e.level>=3);c.hasShell35=c.members68.some(e=>e.base&&e.level===4);c.mode35='legacy';}
+function registerSectorStream35(c){c.hasPanorama35=c.members68.some(e=>e.base&&e.level>=3);c.hasShell35=c.members68.some(e=>e.base&&e.level===4);c.mode35='legacy';}
+for(const c of worldSectors)registerSectorStream35(c);
+// Late static additions must pass through the same indexing, batching and LOD setup as the base world.
+function mountLateSectors57(parent,meshes){const first=worldSectors.length;makeWorldSectors(parent,meshes);for(let i=first;i<worldSectors.length;i++){const c=worldSectors[i];registerSector68(c);batchSector70(c);registerSectorStream35(c);}return worldSectors.slice(first);}
 function streamDistance35(b,x,z){return Math.hypot(Math.max(b.min.x-x,0,x-b.max.x),Math.max(b.min.z-z,0,z-b.max.z));}
 function streamPath35(x,z,velocity,yaw,rate,lookX,lookZ){
  const speed=Math.min(100,Math.abs(velocity)),sign=velocity<0?-1:1,points=[{x,z}];let px=x,pz=z;
@@ -2393,7 +2398,7 @@ function mountCampus57(){
  campusSite57=site;const meshes=[],addPlane=(r,mat,y)=>{const m=plane(r.x,r.z,r.w,r.d,mat,y);meshes.push(m);return m;};
  addPlane(site.pad,mats.grass,.151);for(const r of campusUnion57(site.drives.filter(r=>r!==site.publicDrive&&r!==site.ambulanceDrive)))addPlane(r,mats.road,.161);
  // Raised driveway crossings retain the existing sidewalk instead of clipping through it.
- for(const r of [site.publicDrive,site.ambulanceDrive]){const geo=new THREE.PlaneGeometry(r.w,r.d,Math.max(1,Math.ceil(r.w/.5)),1);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,(campusDriveY57(site,r.x+p.getX(i),r.z+p.getZ(i))??.16)+.002);p.needsUpdate=true;geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,mats.road);mesh.position.set(r.x,0,r.z);mesh.receiveShadow=true;scene.add(mesh);meshes.push(mesh);}
+ for(const r of [site.publicDrive,site.ambulanceDrive]){const geo=new THREE.PlaneGeometry(r.w,r.d,Math.max(1,Math.ceil(r.w/.5)),1);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,(campusDriveY57(site,r.x+p.getX(i),r.z+p.getZ(i))??.16)+.002);p.needsUpdate=true;geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,mats.road);mesh.position.set(r.x,0,r.z);mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);meshes.push(mesh);}
  for(const r of campusUnion57(site.walks)){const m=new THREE.Mesh(pavingGeometry39(r.w,r.d),sharedPaving27);m.rotation.x=-Math.PI/2;m.position.set(r.x,.361,r.z);m.receiveShadow=true;scene.add(m);meshes.push(m);}
  const foundation=site.foundation,base=box(foundation.x,.16,foundation.z,foundation.w,.12,foundation.d,mats.foundation);meshes.push(base);
  for(const r of site.green)addPlane(r,mats.grass,.168);
@@ -2426,7 +2431,7 @@ function mountCampus57(){
  }
  const signs=[];for(const [label,x,z,color] of [['PATIENT PARKING',site.x-23,site.z+38,'#285d80'],['STAFF PARKING',site.x+23,site.z+38,'#3d6250'],['AMBULANCE ACCESS',site.x+36,site.z-39,'#9b3038']]){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;const ctx=canvas.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,512,96);ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.strokeRect(4,4,504,88);ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,48);const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}),board=new THREE.Mesh(memory73.geometry('hospital57:sign',()=>bakedPlane31(4.5,.85)),mat);board.position.set(x,2.1,z);board.rotation.y=z>site.z?Math.PI:0;scene.add(board);meshes.push(board,box(x,1.05,z,.12,2.1,.12,streetMetal));addLateCollider33({x,z,w:.25,d:.25,streetFixture:true});signs.push(label);}
  site.stalls=stalls;site.lamps=lampPoints;site.trees=plantParts;site.signs=signs;site.meshes=meshes.length;
- makeWorldSectors(scene,meshes);dirtyWalk34(site.x,site.z,100,65);staticMap40=null;
+ site.sectors=mountLateSectors57(scene,meshes);dirtyWalk34(site.x,site.z,100,65);staticMap40=null;
  // Direct collision-checked drive from the public road into each arrival lane.
  if(!campusSweep57(site.streetPublic,site.publicTarget,(x,z,a)=>!blocked(x,z,a))||!campusSweep57(site.streetAmbulance,site.ambulanceTarget,(x,z,a)=>!blocked(x,z,a)))throw Error('Hospital access obstructed');
 }
@@ -3293,7 +3298,7 @@ function edgeVisibility52(dt){const s=edgeStreet52;s.clock+=dt;if(s.clock<.25)re
 
 initEdgeStreet52();initEdgeFacades53();
 // Read-only audit of the actual baked building, entry registry and road graph.
-window.TGHHospital57={audit:()=>{const q=campusSite57,clear=(x,z,a)=>!blocked(x,z,a),anchor=serviceAnchor84(q.streetAmbulance.x,q.streetAmbulance.z),roadRoute=serviceRoute84(q.streetAmbulance,{x:0,z:0});return {site:{x:q.x,z:q.z,width:q.pad.w,depth:q.pad.d},foundation:{...q.foundation},publicAccess:{...q.streetPublic},ambulanceAccess:{...q.streetAmbulance},parking:q.parking.map(p=>({kind:p.kind,spaces:q.stalls.filter(s=>s.kind===p.kind).length})),lamps:q.lamps.length,trees:q.trees.length,walkways:q.walks.length,publicClear:campusSweep57(q.streetPublic,q.publicTarget,clear),ambulanceClear:campusSweep57(q.streetAmbulance,q.ambulanceTarget,clear),roadAnchor:anchor?{x:anchor.x,z:anchor.z}:null,roadRoute,signs:q.signs.slice(),walkConnected:!!q.venue&&lifeFreeNode79(q.venue.node)&&navConnector80(q.pedestrian.x,q.pedestrian.z,lifeX79(q.venue.node),lifeZ79(q.venue.node))&&navConnector80(q.walks[1].x-q.walks[1].w/2+.5,q.pedestrian.z,q.pedestrian.x,q.pedestrian.z),missionConflict:missionAnchors.some(m=>q.reserved.some(r=>campusOverlap57(r,{x:m.x,z:m.z,w:1,d:1},35))),dispatch:{...serviceHomePoint55('ambulance')},interiorBuilt:false};}};
+window.TGHHospital57={audit:()=>{const q=campusSite57,clear=(x,z,a)=>!blocked(x,z,a),anchor=serviceAnchor84(q.streetAmbulance.x,q.streetAmbulance.z),roadRoute=serviceRoute84(q.streetAmbulance,{x:0,z:0});return {site:{x:q.x,z:q.z,width:q.pad.w,depth:q.pad.d},foundation:{...q.foundation},publicAccess:{...q.streetPublic},ambulanceAccess:{...q.streetAmbulance},parking:q.parking.map(p=>({kind:p.kind,spaces:q.stalls.filter(s=>s.kind===p.kind).length})),lamps:q.lamps.length,trees:q.trees.length,walkways:q.walks.length,publicClear:campusSweep57(q.streetPublic,q.publicTarget,clear),ambulanceClear:campusSweep57(q.streetAmbulance,q.ambulanceTarget,clear),roadAnchor:anchor?{x:anchor.x,z:anchor.z}:null,roadRoute,signs:q.signs.slice(),sectors:q.sectors.length,sectorsReady:q.sectors.every(c=>Array.isArray(c.members68)&&c.members68.length>0&&Number.isInteger(c.tier68)&&typeof c.mode35==='string'&&typeof c.hasPanorama35==='boolean'&&typeof c.hasShell35==='boolean'&&[...sectorIndex68.values()].some(list=>list.includes(c))),walkConnected:!!q.venue&&lifeFreeNode79(q.venue.node)&&navConnector80(q.pedestrian.x,q.pedestrian.z,lifeX79(q.venue.node),lifeZ79(q.venue.node))&&navConnector80(q.walks[1].x-q.walks[1].w/2+.5,q.pedestrian.z,q.pedestrian.x,q.pedestrian.z),missionConflict:missionAnchors.some(m=>q.reserved.some(r=>campusOverlap57(r,{x:m.x,z:m.z,w:1,d:1},35))),dispatch:{...serviceHomePoint55('ambulance')},interiorBuilt:false};}};
 window.TGHHospital55={audit:()=>{const b=removedHospital56.building,home=serviceHomePoint55('ambulance'),anchor=serviceAnchor84(home.x,home.z),sampleRoute=serviceRoute84(home,{x:0,z:0}),returnRoute=serviceRoute84({x:0,z:0},home),parking=serviceBase55('ambulance'),publicRecords=[...interiorManager.records.values()].filter(r=>r.public89===hospitalSite55.publicKind).map(r=>({id:r.id,accessible:r.accessible,entry:{...r.entry},rooms:r.rooms.slice(),interiorColliders:r.collisions.length}));return {site:hospitalSite55.id,phase:hospitalSite55.phase,dispatch:{...home},facade:{selection:{x:hospitalSite55.legacyFacade.x,z:hospitalSite55.legacyFacade.z},label:hospitalSite55.legacyFacade.label,building:{x:b.x,z:b.z,w:b.w,d:b.d,h:b.h,label:b.label||null},parts:0,sign:false,removedParts:removedHospital56.removedParts,retiredId:'building:'+removedHospital56.index},publicRecords,legacyRegistered:interiorManager.records.has('building:'+removedHospital56.index),legacyInWorld:buildings.includes(b)||archRecords93.some(r=>r.b===b),externalColliders:localColliders(b.x,b.z).filter(q=>q.x===b.x&&q.z===b.z).map(q=>({x:q.x,z:q.z,w:q.w,d:q.d,h:q.h??null})),graphAnchor:anchor?{x:anchor.x,z:anchor.z}:null,sampleRoute,returnRoute,parkingAnchor:parking?{x:parking.px,z:parking.pz}:null,limits:{...cityService84.limits}};}};
 function entranceGraph34(){return [...interiorManager.records.values()].filter(r=>r.entry&&r.accessible).map(r=>{const cached=navPack34.entryNodes[r.entry.x+String.fromCharCode(44)+r.entry.z];const node=navBake34.verified&&Number.isInteger(cached)&&cached>=0&&lifeFreeNode79(cached)&&navConnector80(r.entry.x,r.entry.z,lifeX79(cached),lifeZ79(cached))?cached:lifeSnap79(r.entry.x,r.entry.z,true);return {id:r.id,type:r.public89||r.type,x:r.entry.x,z:r.entry.z,node,rooms:r.rooms?.slice?.()||[],doorStates:r.doors87||r.state?.doors||[]};});}
 function roomGraph34(id){const r=interiorManager.records.get(id);if(!r)return null;if(r.type==='home'){const levels=r.plans87.map((p,floor)=>({floor,rooms:p.rooms.slice(),links:homePortals86.map((p,i)=>({from:0,to:p.to,x:p.x,z:p.z,open:!!r.doors87[floor][i]}))}));return {id,levels,stairs:{from:5,to:5,levels:[0,1]},elevator:{levels:[0,1],current:r.liftLevel87}};}if(r.type==='generic')return {id,levels:[{floor:0,rooms:r.rooms.slice(),links:navPack34.publicPortals.map((p,i)=>({from:0,to:p.to,x:p.x,z:p.z,open:!!r.state.doors[i]}))}]};return {id,levels:[{floor:0,rooms:r.rooms.slice(),links:[]}]};}
