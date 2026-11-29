@@ -2359,7 +2359,7 @@ window.TGHReactions82={stats:()=>{const c=react82,states={},events={};for(const 
 
 // Hospital update 03: a real, accessible campus parcel, without a premature interior.
 function campusRect57(x,z,w,d){return {x,z,w,d};}
-function campusContains57(r,x,z){return Math.abs(x-r.x)<=r.w/2&&Math.abs(z-r.z)<=r.d/2;}
+function campusContains57(r,x,z){const epsilon=1e-5;return Math.abs(x-r.x)<=r.w/2+epsilon&&Math.abs(z-r.z)<=r.d/2+epsilon;}
 function campusOverlap57(a,b,pad=0){return Math.abs(a.x-b.x)<(a.w+b.w)/2+pad&&Math.abs(a.z-b.z)<(a.d+b.d)/2+pad;}
 function campusLayout57(left,right,leftHalf,rightHalf,z){
  const x=(left+right)/2,R=(dx,dz,w,d)=>campusRect57(x+dx,z+dz,w,d),span=(a,b,zz,d)=>campusRect57((a+b)/2,zz,Math.abs(b-a),d);
