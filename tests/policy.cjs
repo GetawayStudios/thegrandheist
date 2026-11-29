@@ -90,4 +90,26 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   for(const type of ['missionTalk54','public','equipment','cafeOrder','market'])ok(ctx.actionKey54(type)==='B');for(const type of ['door','vehicle','fixture','stand'])ok(ctx.actionKey54(type)==='E');ok(ctx.actionLabel54({type:'public',label:'Talk'})==='B — Talk');
   ok(shell.includes('.legacyInstruction54{display:none!important}'));ok(shell.includes('#instructionHUD54'));ok(shell.includes('#storySubtitle .dialogueText54{color:#fff'));
  }
+ 
+ // Hospital update 01: verify the actual selectors, facade identity, and dispatch adapter.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
+  function section(a,b){const start=source.indexOf(a),end=source.indexOf(b,start);ok(start>=0&&end>start);return source.slice(start,end);}
+  const old={x:-295,z:-160,w:20,d:22},future={x:525,z:500,w:35,d:40},fire={x:305,z:150,w:20,d:30},medical={label:'MEDICAL CENTER'},buildings=[old,future,fire];
+  const draw=[],scene={add(g){draw.push(['group',g]);}};
+  class Group{constructor(){this.children=[];this.position={set:(...a)=>this.xyz=a};}}
+  const ctx=vm.createContext({buildings,scene,THREE:{Group},emWhite:'white',emRed:'red',emDark:'dark',emBox(g,...v){g.children.push(v);},sign(...v){return {v};},serviceAnchor84:(x,z,parking)=>({x,z,parking})});
+  vm.runInContext(section('const hospitalSite55=', 'function nearestCoord(')+section('function mountFacilityFacade55(', 'function returnService(')+section('function serviceBase55(', 'function serviceStart84(')+section('function publicKind89(', 'function publicPlan89('),ctx);
+  const legacy=vm.runInContext('legacyHospital55',ctx),home=vm.runInContext('serviceHome',ctx);
+  ok(legacy.building===old);ok(old.hospitalSite55==='san-corazon-hospital');ok(old.service89===undefined);ok(fire.service89==='fire');ok(legacy.group.children.length===4);ok(legacy.signMesh.v[0]==='SAN CORAZON HOSPITAL');
+  ok(ctx.publicKind89(old)==='hospital');ok(ctx.publicKind89(medical)==='hospital');ok(ctx.publicKind89(fire)===null);ok(ctx.publicKind89(future)===null);
+  near(home.ambulance.x,-300);near(home.ambulance.z,-150);ok(ctx.serviceBase55('ambulance').parking);ok(ctx.serviceBase55('unknown')===null);
+  // A changed dispatch anchor cannot silently reclassify the old facade or a future site.
+  home.ambulance={x:525,z:500};near(ctx.serviceBase55('ambulance').x,525);near(ctx.serviceBase55('ambulance').z,500);ok(legacy.building===old);ok(ctx.publicKind89(old)==='hospital');ok(ctx.publicKind89(future)===null);
+  ok(ctx.selectFacilityBuilding55([],home.ambulance)===null);
+  ok(ctx.selectFacilityBuilding55([{x:-1,z:0},{x:1,z:0}],{x:0,z:0}).x===-1,'preserve nearest-building tie ordering');
+  near(ctx.serviceHomePoint55('fire').x,300);near(ctx.serviceHomePoint55('police').z,300);
+  ok(source.includes('a.route=serviceRoute84(a.g.position,a.home)'));ok(source.includes("const h=serviceBase55(q.kind)"));
+ }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
