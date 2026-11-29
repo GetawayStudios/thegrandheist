@@ -2441,7 +2441,7 @@ function hospitalLayout58(site){
  const R=(id,x,z,w,d,h)=>({id,x:site.x+x,z:site.z+z,w,d,h});
  const blocks=[R('outpatients',-21,-9,19,20,10.8),R('main',0,-10,23,23,18.6),R('emergency',21,-10,19,22,10.8)];
  const entrance=(id,x,z,side)=>({id,x:site.x+x,z:site.z+z,side});
- const entrances=[entrance('main',0,1.5,1),entrance('outpatients',-21,1,1),entrance('emergency',25,-21,-1),entrance('ambulance',12.5,-21,-1)];
+ const entrances=[entrance('main',0,1.5,1),entrance('outpatients',-21,1,1),entrance('emergency',25,-21,-1),entrance('ambulance',15.2,-21,-1)];
  const canopies=[R('main',0,5,16,7,3.8),R('ambulance',17,-27,28,12,4.9)];
  const supports=[...[-7,7].map(x=>R('main-column',x,7,.35,.35,3.8)),...[-13,13].flatMap(x=>[-23.2,-31.6].map(z=>R('ambulance-column',17+x,z,.38,.38,4.7)))];
  // The ambulance lane runs east-west at Z=-28. Leave its center and turning head unobstructed.
@@ -2511,7 +2511,7 @@ function mountHospital58(site){
  for(const p of plan.supports){add(frame,p.x,base+p.h/2,p.z,p.w,p.h,p.d);add(band,p.x,base+.22,p.z,p.w+.18,.44,p.d+.18);solid({...p,w:p.w+.18,d:p.d+.18});}
  // Entrance plaza and two light-weight benches outside the shared pedestrian corridor.
  for(const dx of [-12,12]){const x=site.x+dx,z=site.z+6.6;add(panel,x,.72,z,2.35,.13,.55);for(const off of [-.88,.88])add(frame,x+off,.45,z,.12,.47,.48);add(panel,x,.99,z+.23,2.35,.38,.11);solid({x,z,w:2.35,d:.62,h:1.2});}
- for(const [mat,parts] of batches){const mesh=new THREE.InstancedMesh(unit,mat,parts.length),dummy=new THREE.Object3D();parts.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.scale.set(p.w,p.h,p.d);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.receiveShadow=true;mesh.castShadow=false;scene.add(mesh);rootMeshes.push(mesh);}
+ for(const [mat,parts] of batches){const mesh=new THREE.InstancedMesh(unit,mat,parts.length),dummy=new THREE.Object3D();parts.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.scale.set(p.w,p.h,p.d);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.receiveShadow=true;mesh.castShadow=mat===ivory||mat===roof;scene.add(mesh);rootMeshes.push(mesh);}
  const sectors=mountLateSectors57(scene,rootMeshes);site.exterior={...plan,signs:signLabels,parts:[...batches.values()].reduce((n,a)=>n+a.length,0),batches:batches.size,sectors,closedUntilInterior:true};
  dirtyWalk34(site.x,site.z,100,65);staticMap40=null;
  if(!campusSweep57(site.streetPublic,site.publicTarget,(x,z,a)=>!blocked(x,z,a))||!campusSweep57(site.streetAmbulance,site.ambulanceTarget,(x,z,a)=>!blocked(x,z,a)))throw Error('Hospital exterior blocked a vehicle arrival');
