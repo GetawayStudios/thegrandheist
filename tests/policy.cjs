@@ -149,4 +149,24 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   }
   ok(source.includes('mountHospital58(campusSite57);\nnavPaintCoast80();lifeInit79();'));ok(source.includes('const sectors=mountLateSectors57(scene,rootMeshes)'));
  }
+ 
+ // Hospital 05: use exact shell-cut and door geometry from the game.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
+  function section(a,b){const start=source.indexOf(a),end=source.indexOf(b,start);ok(start>=0&&end>start);return source.slice(start,end);}
+  const c=vm.createContext({});vm.runInContext(section('function campusRect57(', 'function mountCampus57(')+section('function hospitalLayout58(', 'function mountHospital58(')+section('function hospitalPortalReady59(', 'function hospitalExit59('),c);
+  const site=c.campusLayout57(150,300,12,7.5,-524),plan=c.hospitalLayout58(site);
+  const parts=plan.blocks.flatMap(b=>c.hospitalVestibules59(plan,b));
+  const wall=(x,z)=>parts.some(b=>Math.abs(x-b.x)<b.w/2+.32&&Math.abs(z-b.z)<b.d/2+.32);
+  for(const e of plan.entrances){
+   const entry=c.hospitalEntryPoint59(e);ok(!wall(entry.x,entry.z));ok(wall(e.x,e.z-e.side*(e.depth+.5)));
+   ok(wall(e.x+e.w/2+.4,e.z-e.side*1.5));
+   e.open=0;ok(c.hospitalDoorGap59(e,e.x,e.z));e.open=1;ok(!c.hospitalDoorGap59(e,e.x,e.z));ok(c.hospitalDoorGap59(e,e.x+e.w/2-.15,e.z));
+   e.open=.1;ok(c.hospitalDoorGap59(e,e.x+e.w/4,e.z));
+   e.leaves=[{position:{x:0}},{position:{x:0}}];e.open=0;c.hospitalDoorPose59(e);near(e.leaves[0].position.x,e.x-e.w/4);e.open=1;c.hospitalDoorPose59(e);near(e.leaves[1].position.x,e.x+e.w*.75);
+   const r={hospital59:e,entry};ok(c.hospitalPortalReady59(r,{...entry,y:.22}));ok(!c.hospitalPortalReady59(r,{x:e.x,z:e.z+e.side,y:.36}));ok(!c.hospitalPortalReady59(r,{...entry,y:3}));
+  }
+  ok(source.includes("registerHospitalEntrances59(interiorManager)"));ok(source.includes("hospitalVehicleBlocked59(x,z,angle)"));ok(source.includes("hospitalExteriorDoorBlocked59(x,z)"));
+ }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
