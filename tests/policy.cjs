@@ -128,6 +128,25 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   const pieces=c.campusUnion57([{x:0,z:0,w:4,d:4},{x:2,z:0,w:4,d:4}]);near(pieces.reduce((n,r)=>n+r.w*r.d,0),24);
   for(const a of site.drives)ok(c.campusUnion57(site.drives).some(b=>c.campusContains57(b,a.x,a.z)));
   ok(c.campusSweep57(site.streetPublic,site.publicTarget,()=>true));ok(!c.campusSweep57(site.streetPublic,site.publicTarget,x=>x<180||x>186));
-  ok(source.includes('mountCampus57();\nnavPaintCoast80();lifeInit79();'));ok(source.includes("dispatch:Object.freeze({x:-300,z:-150})"));
+  ok(source.indexOf('mountCampus57();')<source.indexOf('navPaintCoast80();lifeInit79();'));ok(source.includes("dispatch:Object.freeze({x:-300,z:-150})"));
+ }
+ 
+ // Hospital update 04 — geometry plan, entry positions and protected routes.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
+  function section(a,b){const start=source.indexOf(a),end=source.indexOf(b,start);ok(start>=0&&end>start);return source.slice(start,end);}
+  const c=vm.createContext({});vm.runInContext(section('function campusRect57(', 'function mountCampus57(')+section('function hospitalLayout58(', 'function mountHospital58('),c);
+  for(const x of [-375,-225,-75,75,225,375]){
+   const site=c.campusLayout57(x-75,x+75,12,12,-524),p=c.hospitalLayout58(site);
+   ok(p.blocks.length===3&&p.canopies.length===2&&p.entrances.length===4);ok(c.hospitalPlanValid58(site,p,()=>true));
+   ok(!c.hospitalPlanValid58(site,p,r=>r.id!=='main'));
+   ok(p.blocks.every(b=>b.w>0&&b.d>0&&b.h>0));
+   ok(p.blocks[1].h>p.blocks[0].h);
+   const clear=(x,z)=>![...p.blocks,...p.supports].some(b=>Math.abs(x-b.x)<b.w/2+2.32&&Math.abs(z-b.z)<b.d/2+1.16);
+   ok(c.campusSweep57(site.streetPublic,site.publicTarget,clear));ok(c.campusSweep57(site.streetAmbulance,site.ambulanceTarget,clear));
+   ok(p.entrances.every(e=>p.blocks.some(b=>Math.abs(e.x-b.x)<=b.w/2&&Math.abs(e.z-b.z-e.side*b.d/2)<.01)));
+  }
+  ok(source.includes('mountHospital58(campusSite57);\nnavPaintCoast80();lifeInit79();'));ok(source.includes('const sectors=mountLateSectors57(scene,rootMeshes)'));
  }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
