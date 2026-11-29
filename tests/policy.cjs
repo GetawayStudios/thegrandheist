@@ -75,4 +75,19 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   ctx.clearWelcome53();near(ctx.helpTime52,0);near(ctx.storyClock56,0);ok(ctx.storyLast56==='');ok(!ctx.helpPinned52);ok(help52.textContent===''&&help52.style.display==='none');
   ok(source.includes('preserve=preserve===true;clearWelcome53();'));ok(source.includes('if(busted)return;busted=true;clearWelcome53();'));
  }
+ 
+ // PROMPT 54: real dialogue functions with a small DOM double.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8'),shell=fs.readFileSync(path.join(__dirname,'../src/shell.html'),'utf8');
+  function section(a,b){const start=source.indexOf(a),end=source.indexOf(b,start);ok(start>=0&&end>start);return source.slice(start,end);}
+  const el=()=>({style:{},children:[],textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children}});
+  const sub=el(),ctx=vm.createContext({sub,lines:[],lineTime:0,paused:false,exited:false,busted:false,cinemaActive:false,inventoryOpen:false,cafeNear:false,document:{createElement:el,createTextNode:data=>({data})}});
+  vm.runInContext(section("let revealWords=", "const MissionManager=")+section("function actionKey54(", "function instructionTick54("),ctx);
+  const leo=ctx.speaker54('Player'),mia=ctx.speaker54('Mia'),clerk=ctx.speaker54('Clerk');ok(leo.name==='Leo'&&clerk.name==='Nora');ok(new Set([leo.color,mia.color,clerk.color]).size===3);ok(ctx.speaker54('Mia').color===mia.color);ok(ctx.dialogueDuration54('012345678901234567')>=4);
+  ctx.speak([['Mia','Hello from San Corazon.'],['Leo','Hello.']]);ok(sub.children[0].textContent==='Mia: ');ok(sub.children[1].style.color==='#ffffff');ok(sub.children[1].children[0].data==='');ctx.dialogueTick54(.5);ok(sub.children[1].children[0].data==='Hello fro');ctx.paused=true;ctx.dialogueTick54(2);ok(sub.children[1].children[0].data==='Hello fro');ctx.paused=false;
+  ctx.speak([['Clerk','Welcome.']]);ok(ctx.lines.length===2);ctx.dialogueTick54(20);ok(sub.children[0].textContent==='Leo: ');ctx.dialogueTick54(20);ok(sub.children[0].textContent==='Nora: ');ctx.dialogueTick54(20);ok(sub.children.length===0);
+  for(const type of ['missionTalk54','public','equipment','cafeOrder','market'])ok(ctx.actionKey54(type)==='B');for(const type of ['door','vehicle','fixture','stand'])ok(ctx.actionKey54(type)==='E');ok(ctx.actionLabel54({type:'public',label:'Talk'})==='B — Talk');
+  ok(shell.includes('.legacyInstruction54{display:none!important}'));ok(shell.includes('#instructionHUD54'));ok(shell.includes('#storySubtitle .dialogueText54{color:#fff'));
+ }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
