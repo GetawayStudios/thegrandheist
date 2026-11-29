@@ -57,4 +57,22 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   ok(route&&route.pts.length>2);ok(route.length>4.1);
   ctx.walkBlocked=()=>true;ok(ctx.entryPath52({x:0,z:0,a:0,start:{x:2.05,z:0}},-2.05,0)===null);
  }
+ 
+ // PROMPT 53: test the actual release-braking, roadside layout and welcome reset helpers.
+ {
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const source=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
+  function section(a,b){const start=source.indexOf(a),end=source.indexOf(b,start);ok(start>=0&&end>start,'missing helper');return source.slice(start,end);}
+  const help52={textContent:'Welcome to the city',style:{display:'block'}};
+  const ctx=vm.createContext({rp43:p,help52,helpTime52:16,storyClock56:5,storyLast56:'Welcome',helpPinned52:true});
+  vm.runInContext(section('function clamp95(', 'function turn95(')+section('function edgePaths53(', '// Shallow facade overlays')+section('function clearWelcome53(', "document.addEventListener('keydown',e=>{if(e.code==='KeyH'"),ctx);
+  const car={grip:1.04,brake:11.2,drive:'RWD',power:340,mass:1420};
+  for(const initial of [2,10,30,60,-10])for(const wet of [0,.8]){let speed=initial;const old=Math.max(.15+Math.abs(initial)*.023+initial*initial*.0007,Math.max(5.2,car.brake*ctx.grip95(car,wet)*1.18));const next=ctx.longitudinal95(car,speed,.05,false,false,false,false,false,wet,270,100);ok(Math.abs(next)<=Math.max(0,Math.abs(initial)-old*.05)+1e-8,'stronger release braking');for(let i=0;i<200;i++){const n=ctx.longitudinal95(car,speed,.05,false,false,false,false,false,wet,270,100);ok(Math.abs(n)<=Math.abs(speed)+1e-8);ok(n===0||Math.sign(n)===Math.sign(speed));speed=n;}near(speed,0);}
+  ok(ctx.longitudinal95(car,0,.05,true,false,false,false,false,0,270,100)>0);
+  ok(ctx.longitudinal95(car,0,.05,false,true,false,false,false,0,270,100)<0);
+  const paths=ctx.edgePaths53([-450,-300,-150,0,150,300,450],[34,24,15,44,24,15,34]);ok(paths.length===54);ok(paths.some(q=>q.axis===0&&q.end===1));ok(!paths.some(q=>q.axis===0&&q.end===1&&q.c===0));for(const q of paths){ok(Math.abs(q.b)<=590);ok(Math.abs(q.walk-q.edge)===3);const full=ctx.edgeRuns53(q,()=>true);ok(full.length===1);near(full[0].a,q.a);near(full[0].b,q.b);}
+  const runs=ctx.edgeRuns53({a:482,b:590,end:1},u=>u<515||u>540);ok(runs.length===2);ok(runs[0].b<=520&&runs[1].a>=535);
+  ctx.clearWelcome53();near(ctx.helpTime52,0);near(ctx.storyClock56,0);ok(ctx.storyLast56==='');ok(!ctx.helpPinned52);ok(help52.textContent===''&&help52.style.display==='none');
+  ok(source.includes('preserve=preserve===true;clearWelcome53();'));ok(source.includes('if(busted)return;busted=true;clearWelcome53();'));
+ }
  console.log(JSON.stringify({assertions:n,maxFootTargetDeviationMeters:maxFoot,mode:'pure numeric tests; no GPU or visual validation'}));
