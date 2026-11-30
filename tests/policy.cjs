@@ -85,10 +85,10 @@ ok(p.propertyPrice48('garage',0).parking===2);ok(p.propertyPrice48('home',1).buy
   const sub=el(),ctx=vm.createContext({sub,lines:[],lineTime:0,paused:false,exited:false,busted:false,cinemaActive:false,inventoryOpen:false,cafeNear:false,document:{createElement:el,createTextNode:data=>({data})}});
   vm.runInContext(section("let revealWords=", "const MissionManager=")+section("function actionKey54(", "function instructionTick54("),ctx);
   const leo=ctx.speaker54('Player'),mia=ctx.speaker54('Mia'),clerk=ctx.speaker54('Clerk');ok(leo.name==='Leo'&&clerk.name==='Nora');ok(new Set([leo.color,mia.color,clerk.color]).size===3);ok(ctx.speaker54('Mia').color===mia.color);ok(ctx.dialogueDuration54('012345678901234567')>=4);
-  ctx.speak([['Mia','Hello from San Corazon.'],['Leo','Hello.']]);ok(sub.children[0].textContent==='Mia: ');ok(sub.children[1].style.color==='#ffffff');ok(sub.children[1].children[0].data==='');ctx.dialogueTick54(.5);ok(sub.children[1].children[0].data==='Hello fro');ctx.paused=true;ctx.dialogueTick54(2);ok(sub.children[1].children[0].data==='Hello fro');ctx.paused=false;
+  ctx.speak([['Mia','Hello from San Corazon.'],['Leo','Hello.']]);ok(sub.children[0].textContent==='Mia: ');ok(sub.children[1].style.color==='#ffffff');ok(sub.children[1].children[0].data==='');ctx.dialogueTick54(.5);ok(sub.children[1].children[0].data==='Hello ');ctx.paused=true;ctx.dialogueTick54(2);ok(sub.children[1].children[0].data==='Hello ');ctx.paused=false;
   ctx.speak([['Clerk','Welcome.']]);ok(ctx.lines.length===2);ctx.dialogueTick54(20);ok(sub.children[0].textContent==='Leo: ');ctx.dialogueTick54(20);ok(sub.children[0].textContent==='Nora: ');ctx.dialogueTick54(20);ok(sub.children.length===0);
   for(const type of ['missionTalk54','public','equipment','cafeOrder','market'])ok(ctx.actionKey54(type)==='B');for(const type of ['door','vehicle','fixture','stand'])ok(ctx.actionKey54(type)==='E');ok(ctx.actionLabel54({type:'public',label:'Talk'})==='B — Talk');
-  ok(shell.includes('.legacyInstruction54{display:none!important}'));ok(shell.includes('#instructionHUD54'));ok(shell.includes('#storySubtitle .dialogueText54{color:#fff'));
+  ok(shell.includes('.legacyInstruction54{display:none!important}'));ok(shell.includes('#instructionHUD54'));ok(shell.includes('#storySubtitle .dialogueText54{color:#fff'));ok(shell.includes('#storySubtitle:not(:empty){padding:0;border:0;border-radius:0;background:transparent'));
  }
  
 
