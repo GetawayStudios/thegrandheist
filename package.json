@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "python3 tools/build.py",
-    "test": "python3 tests/verify_source.py && node tests/policy.cjs && node tests/interiors.cjs",
+    "test": "python3 tests/verify_source.py && node tests/policy.cjs && node tests/interiors.cjs && node tests/hospital06.cjs",
     "test:browser": "node tests/browser.cjs build/index.html",
     "bake:interiors": "node tools/bake-interiors.cjs"
   },
