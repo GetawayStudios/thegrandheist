@@ -32,10 +32,17 @@ def build(output, diagnostic=False, online=False):
     elif online:
         replace['three']='<!-- Online candidate: Three.js r160 is loaded automatically by startup.js. Not an offline release. -->'
     else:
-        if not (lib.is_file() and pkg.is_file()): raise SystemExit('Missing pinned Three.js. Run npm install first. No release produced.')
-        assert json.loads(pkg.read_text())['version']=='0.160.0','Unexpected engine version'
-        js=lib.read_text('utf-8');assert len(js)>400_000 and 'Three.js Authors' in js,'Unexpected engine contents'
-        license_text=(lib.parent.parent/'LICENSE').read_text('utf-8'); assert 'MIT License' in license_text and '*/' not in license_text
+        pinned=ROOT/'vendor/three.min.js'; pinned_license=ROOT/'vendor/three.LICENSE'
+        if pinned.is_file():
+            raw=pinned.read_bytes(); blob=hashlib.sha1(b'blob '+str(len(raw)).encode('ascii')+b'\0'+raw).hexdigest()
+            if blob!='0c2f4ba351000d47f413873d8bb9c1a2f18cb37a': raise SystemExit('Vendored Three.js r160 integrity check failed. No release produced.')
+            js=raw.decode('utf-8'); license_text=pinned_license.read_text('utf-8')
+        else:
+            if not (lib.is_file() and pkg.is_file()): raise SystemExit('Missing pinned Three.js r160. Use the complete source or install dependencies. No release produced.')
+            assert json.loads(pkg.read_text())['version']=='0.160.0','Unexpected engine version'
+            js=lib.read_text('utf-8'); license_text=(lib.parent.parent/'LICENSE').read_text('utf-8')
+        assert len(js)>400_000 and 'Three.js Authors' in js,'Unexpected engine contents'
+        assert 'MIT License' in license_text and '*/' not in license_text
         replace['three']=script('/*\n'+license_text+'\n*/\n'+js)
     for k,v in replace.items():
         marker='<!--TGH:'+k+'-->';assert shell.count(marker)==1,k;shell=shell.replace(marker,v,1)

@@ -1,0 +1,56 @@
+name: Hospital 06 validation
+on:
+  push:
+    branches: [hospital06-validation]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hospital06-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: ${{ github.ref == 'refs/heads/hospital06-validation' || github.head_ref == 'hospital06-validation' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source and assets
+        run: npm test && node tests/cloud.cjs
+      - name: Build offline HTML with vendored Three.js
+        run: python3 tools/build.py --output build/index.html
+      - name: Install browser test dependencies
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Test full WebGL game
+        run: npm run test:browser
+      - name: Test original portals and Hospital 06 elevator
+        run: node tests/interior-browser.cjs build/index.html
+      - name: Prepare validated HTML
+        run: |
+          mkdir -p dist
+          cp build/index.html dist/Hospital06-3D.html
+          cp src/account.html dist/account.html
+          (cd dist && sha256sum Hospital06-3D.html account.html > SHA256SUMS.txt)
+      - name: Upload validated HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hospital06-tested-offline-HTML
+          path: dist/
+          if-no-files-found: error
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hospital06-validation-reports
+          path: reports/
+          if-no-files-found: warn
